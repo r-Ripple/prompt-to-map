@@ -1,0 +1,84 @@
+=== INPUT ===
+我有一份含经纬度的点数据，请先画一张按某数值字段着色的交互式散点图，再画一张展示点密度的热力图，两张图都保存为 outputs/map.html。
+
+=== OUTPUT ===
+```python
+from pathlib import Path
+import pandas as pd
+import folium
+import folium.plugins
+
+Path("outputs").mkdir(exist_ok=True)
+
+df = pd.read_csv("{FILE_PATH}")
+# 去除经纬度缺失行
+df = df.dropna(subset=["{LAT_COLUMN}", "{LNG_COLUMN}"])
+
+center = [df["{LAT_COLUMN}"].mean(), df["{LNG_COLUMN}"].mean()]
+
+# --- 散点图 ---
+m = folium.Map(location=center, zoom_start=12)
+
+val_min = df["{VALUE_COLUMN}"].min()
+val_max = df["{VALUE_COLUMN}"].max()
+
+import matplotlib.cm as cm
+import matplotlib.colors as mcolors
+
+colormap = cm.get_cmap("YlOrRd")
+norm = mcolors.Normalize(vmin=val_min, vmax=val_max)
+
+for _, row in df.iterrows():
+    rgba = colormap(norm(row["{VALUE_COLUMN}"]))
+    color = mcolors.to_hex(rgba)
+    folium.CircleMarker(
+        location=[row["{LAT_COLUMN}"], row["{LNG_COLUMN}"]],
+        radius=5,
+        color=color,
+        fill=True,
+        fill_color=color,
+        fill_opacity=0.7,
+        popup=folium.Popup(
+            f"{VALUE_COLUMN}: {row['{VALUE_COLUMN}']:.2f}", max_width=200
+        ),
+    ).add_to(m)
+
+title_html = (
+    '<h3 style="position:fixed;top:10px;left:50%;transform:translateX(-50%);'
+    'z-index:1000;background:white;padding:6px 12px;border-radius:4px;">'
+    '{VALUE_COLUMN} 散点图</h3>'
+)
+m.get_root().html.add_child(folium.Element(title_html))
+
+m.save("outputs/map.html")
+```
+
+=== HEATMAP VARIANT ===
+
+```python
+from pathlib import Path
+import pandas as pd
+import folium
+from folium.plugins import HeatMap
+
+Path("outputs").mkdir(exist_ok=True)
+
+df = pd.read_csv("{FILE_PATH}")
+df = df.dropna(subset=["{LAT_COLUMN}", "{LNG_COLUMN}"])
+
+center = [df["{LAT_COLUMN}"].mean(), df["{LNG_COLUMN}"].mean()]
+
+m = folium.Map(location=center, zoom_start=12)
+
+heat_data = df[["{LAT_COLUMN}", "{LNG_COLUMN}"]].values.tolist()
+HeatMap(heat_data, radius=12, blur=15, min_opacity=0.4).add_to(m)
+
+title_html = (
+    '<h3 style="position:fixed;top:10px;left:50%;transform:translateX(-50%);'
+    'z-index:1000;background:white;padding:6px 12px;border-radius:4px;">'
+    '点密度热力图</h3>'
+)
+m.get_root().html.add_child(folium.Element(title_html))
+
+m.save("outputs/map.html")
+```

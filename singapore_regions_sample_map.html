@@ -1,0 +1,3148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_94ea5c83e557da2595fa50e77b82c9fa {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                bottom: 50px; left: 50px; width: 200px; height: 160px; 
+                background-color: white; border:2px solid grey; z-index:9999; 
+                font-size:14px; padding: 10px">
+    <p style="margin: 0 0 10px 0; font-weight: bold;">地区分布图例</p>
+    
+        <p style="margin: 5px 0;">
+            <i class="fa fa-square" style="color:#FF6B6B; margin-right: 5px;"></i>
+            CENTRAL
+        </p>
+        
+        <p style="margin: 5px 0;">
+            <i class="fa fa-square" style="color:#4ECDC4; margin-right: 5px;"></i>
+            EAST
+        </p>
+        
+        <p style="margin: 5px 0;">
+            <i class="fa fa-square" style="color:#45B7D1; margin-right: 5px;"></i>
+            NORTH
+        </p>
+        
+        <p style="margin: 5px 0;">
+            <i class="fa fa-square" style="color:#96CEB4; margin-right: 5px;"></i>
+            NORTH-EAST
+        </p>
+        
+        <p style="margin: 5px 0;">
+            <i class="fa fa-square" style="color:#FECA57; margin-right: 5px;"></i>
+            WEST
+        </p>
+        </div>
+    
+    <h3 align="center" style="font-size:20px; font-weight: bold; margin-top: 10px;">
+        新加坡子区域按地区分布
+    </h3>
+    
+    
+            <div class="folium-map" id="map_94ea5c83e557da2595fa50e77b82c9fa" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_94ea5c83e557da2595fa50e77b82c9fa = L.map(
+                "map_94ea5c83e557da2595fa50e77b82c9fa",
+                {
+                    center: [1.3349040714731513, 103.77628671103862],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_0834dc02ac1393d8d9a8faac7d3e6078 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0834dc02ac1393d8d9a8faac7d3e6078.addTo(map_94ea5c83e557da2595fa50e77b82c9fa);
+        
+    
+            var feature_group_3709c4d6853176ddadd8ff554541354d = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_e851473bc2a47bbe575fe2aa204aeae9_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF6B6B", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_e851473bc2a47bbe575fe2aa204aeae9_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_e851473bc2a47bbe575fe2aa204aeae9 = L.geoJson(null, {
+                onEachFeature: geo_json_e851473bc2a47bbe575fe2aa204aeae9_onEachFeature,
+            
+                style: geo_json_e851473bc2a47bbe575fe2aa204aeae9_styler,
+            ...{
+}
+        });
+
+        function geo_json_e851473bc2a47bbe575fe2aa204aeae9_add (data) {
+            geo_json_e851473bc2a47bbe575fe2aa204aeae9
+                .addData(data);
+        }
+            geo_json_e851473bc2a47bbe575fe2aa204aeae9_add({"features": [{"geometry": {"coordinates": [[[103.73981604753894, 1.4466928627306774], [103.75981604753895, 1.4466928627306774], [103.75981604753895, 1.4666928627306774], [103.73981604753894, 1.4666928627306774], [103.73981604753894, 1.4466928627306774]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_e851473bc2a47bbe575fe2aa204aeae9.bindTooltip(
+                `<div>
+                     <b>Subzone_1</b><br>Planning_Area_1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_b57ed3061cbeb9c9318cbf8654489345 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dcb363e147b550daab4d9a32551de4d7 = $(`<div id="html_dcb363e147b550daab4d9a32551de4d7" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_1<br>             <b>规划区:</b> Planning_Area_1<br>             <b>地区:</b> CENTRAL REGION         </div>         </div>`)[0];
+                popup_b57ed3061cbeb9c9318cbf8654489345.setContent(html_dcb363e147b550daab4d9a32551de4d7);
+            
+        
+
+        geo_json_e851473bc2a47bbe575fe2aa204aeae9.bindPopup(popup_b57ed3061cbeb9c9318cbf8654489345)
+        ;
+
+        
+    
+    
+            geo_json_e851473bc2a47bbe575fe2aa204aeae9.addTo(feature_group_3709c4d6853176ddadd8ff554541354d);
+        
+    
+        function geo_json_2962372205082fdd41b573e0cffeec01_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF6B6B", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_2962372205082fdd41b573e0cffeec01_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_2962372205082fdd41b573e0cffeec01 = L.geoJson(null, {
+                onEachFeature: geo_json_2962372205082fdd41b573e0cffeec01_onEachFeature,
+            
+                style: geo_json_2962372205082fdd41b573e0cffeec01_styler,
+            ...{
+}
+        });
+
+        function geo_json_2962372205082fdd41b573e0cffeec01_add (data) {
+            geo_json_2962372205082fdd41b573e0cffeec01
+                .addData(data);
+        }
+            geo_json_2962372205082fdd41b573e0cffeec01_add({"features": [{"geometry": {"coordinates": [[[103.59823379771831, 1.4518756600837384], [103.61823379771832, 1.4518756600837384], [103.61823379771832, 1.4718756600837384], [103.59823379771831, 1.4718756600837384], [103.59823379771831, 1.4518756600837384]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_2962372205082fdd41b573e0cffeec01.bindTooltip(
+                `<div>
+                     <b>Subzone_6</b><br>Planning_Area_2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_0204e0dbc5f60289a28f73d28ae4d1a8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a7f702cb3b933c32d5f7ae0dfae837ce = $(`<div id="html_a7f702cb3b933c32d5f7ae0dfae837ce" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_6<br>             <b>规划区:</b> Planning_Area_2<br>             <b>地区:</b> CENTRAL REGION         </div>         </div>`)[0];
+                popup_0204e0dbc5f60289a28f73d28ae4d1a8.setContent(html_a7f702cb3b933c32d5f7ae0dfae837ce);
+            
+        
+
+        geo_json_2962372205082fdd41b573e0cffeec01.bindPopup(popup_0204e0dbc5f60289a28f73d28ae4d1a8)
+        ;
+
+        
+    
+    
+            geo_json_2962372205082fdd41b573e0cffeec01.addTo(feature_group_3709c4d6853176ddadd8ff554541354d);
+        
+    
+        function geo_json_cc5a05481744bfe8958501e1cc2c6c89_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF6B6B", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_cc5a05481744bfe8958501e1cc2c6c89_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_cc5a05481744bfe8958501e1cc2c6c89 = L.geoJson(null, {
+                onEachFeature: geo_json_cc5a05481744bfe8958501e1cc2c6c89_onEachFeature,
+            
+                style: geo_json_cc5a05481744bfe8958501e1cc2c6c89_styler,
+            ...{
+}
+        });
+
+        function geo_json_cc5a05481744bfe8958501e1cc2c6c89_add (data) {
+            geo_json_cc5a05481744bfe8958501e1cc2c6c89
+                .addData(data);
+        }
+            geo_json_cc5a05481744bfe8958501e1cc2c6c89_add({"features": [{"geometry": {"coordinates": [[[103.83474115788894, 1.2276633423760512], [103.85474115788895, 1.2276633423760512], [103.85474115788895, 1.2476633423760513], [103.83474115788894, 1.2476633423760513], [103.83474115788894, 1.2276633423760512]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_cc5a05481744bfe8958501e1cc2c6c89.bindTooltip(
+                `<div>
+                     <b>Subzone_11</b><br>Planning_Area_3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_f8f2789c71a21f8de4c31af3ba887b1c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2929e729ab3b0bfa00afdcf706bd44b0 = $(`<div id="html_2929e729ab3b0bfa00afdcf706bd44b0" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_11<br>             <b>规划区:</b> Planning_Area_3<br>             <b>地区:</b> CENTRAL REGION         </div>         </div>`)[0];
+                popup_f8f2789c71a21f8de4c31af3ba887b1c.setContent(html_2929e729ab3b0bfa00afdcf706bd44b0);
+            
+        
+
+        geo_json_cc5a05481744bfe8958501e1cc2c6c89.bindPopup(popup_f8f2789c71a21f8de4c31af3ba887b1c)
+        ;
+
+        
+    
+    
+            geo_json_cc5a05481744bfe8958501e1cc2c6c89.addTo(feature_group_3709c4d6853176ddadd8ff554541354d);
+        
+    
+        function geo_json_493e42089beaa43c2cd6c32acb8952c0_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF6B6B", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_493e42089beaa43c2cd6c32acb8952c0_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_493e42089beaa43c2cd6c32acb8952c0 = L.geoJson(null, {
+                onEachFeature: geo_json_493e42089beaa43c2cd6c32acb8952c0_onEachFeature,
+            
+                style: geo_json_493e42089beaa43c2cd6c32acb8952c0_styler,
+            ...{
+}
+        });
+
+        function geo_json_493e42089beaa43c2cd6c32acb8952c0_add (data) {
+            geo_json_493e42089beaa43c2cd6c32acb8952c0
+                .addData(data);
+        }
+            geo_json_493e42089beaa43c2cd6c32acb8952c0_add({"features": [{"geometry": {"coordinates": [[[103.83301794076057, 1.2360415133955687], [103.85301794076058, 1.2360415133955687], [103.85301794076058, 1.2560415133955687], [103.83301794076057, 1.2560415133955687], [103.83301794076057, 1.2360415133955687]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_493e42089beaa43c2cd6c32acb8952c0.bindTooltip(
+                `<div>
+                     <b>Subzone_16</b><br>Planning_Area_4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_fcbb29ce68982f49387ac314758265a2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_be8f81cae90ca8066cf59f068803e02d = $(`<div id="html_be8f81cae90ca8066cf59f068803e02d" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_16<br>             <b>规划区:</b> Planning_Area_4<br>             <b>地区:</b> CENTRAL REGION         </div>         </div>`)[0];
+                popup_fcbb29ce68982f49387ac314758265a2.setContent(html_be8f81cae90ca8066cf59f068803e02d);
+            
+        
+
+        geo_json_493e42089beaa43c2cd6c32acb8952c0.bindPopup(popup_fcbb29ce68982f49387ac314758265a2)
+        ;
+
+        
+    
+    
+            geo_json_493e42089beaa43c2cd6c32acb8952c0.addTo(feature_group_3709c4d6853176ddadd8ff554541354d);
+        
+    
+        function geo_json_98ba50786e5d8ed70c6f6347038fcec1_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF6B6B", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_98ba50786e5d8ed70c6f6347038fcec1_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_98ba50786e5d8ed70c6f6347038fcec1 = L.geoJson(null, {
+                onEachFeature: geo_json_98ba50786e5d8ed70c6f6347038fcec1_onEachFeature,
+            
+                style: geo_json_98ba50786e5d8ed70c6f6347038fcec1_styler,
+            ...{
+}
+        });
+
+        function geo_json_98ba50786e5d8ed70c6f6347038fcec1_add (data) {
+            geo_json_98ba50786e5d8ed70c6f6347038fcec1
+                .addData(data);
+        }
+            geo_json_98ba50786e5d8ed70c6f6347038fcec1_add({"features": [{"geometry": {"coordinates": [[[103.6388152939379, 1.3236977657300428], [103.6588152939379, 1.3236977657300428], [103.6588152939379, 1.3436977657300428], [103.6388152939379, 1.3436977657300428], [103.6388152939379, 1.3236977657300428]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_98ba50786e5d8ed70c6f6347038fcec1.bindTooltip(
+                `<div>
+                     <b>Subzone_21</b><br>Planning_Area_5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_a43fbfb87262dab9be1de8f950b1dfbc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_88773861ac98149962cc33192b077d80 = $(`<div id="html_88773861ac98149962cc33192b077d80" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_21<br>             <b>规划区:</b> Planning_Area_5<br>             <b>地区:</b> CENTRAL REGION         </div>         </div>`)[0];
+                popup_a43fbfb87262dab9be1de8f950b1dfbc.setContent(html_88773861ac98149962cc33192b077d80);
+            
+        
+
+        geo_json_98ba50786e5d8ed70c6f6347038fcec1.bindPopup(popup_a43fbfb87262dab9be1de8f950b1dfbc)
+        ;
+
+        
+    
+    
+            geo_json_98ba50786e5d8ed70c6f6347038fcec1.addTo(feature_group_3709c4d6853176ddadd8ff554541354d);
+        
+    
+        function geo_json_5a06fad620f4417000630ea835b704e7_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF6B6B", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_5a06fad620f4417000630ea835b704e7_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_5a06fad620f4417000630ea835b704e7 = L.geoJson(null, {
+                onEachFeature: geo_json_5a06fad620f4417000630ea835b704e7_onEachFeature,
+            
+                style: geo_json_5a06fad620f4417000630ea835b704e7_styler,
+            ...{
+}
+        });
+
+        function geo_json_5a06fad620f4417000630ea835b704e7_add (data) {
+            geo_json_5a06fad620f4417000630ea835b704e7
+                .addData(data);
+        }
+            geo_json_5a06fad620f4417000630ea835b704e7_add({"features": [{"geometry": {"coordinates": [[[103.97783385110581, 1.3992858623075008], [103.99783385110582, 1.3992858623075008], [103.99783385110582, 1.4192858623075009], [103.97783385110581, 1.4192858623075009], [103.97783385110581, 1.3992858623075008]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_5a06fad620f4417000630ea835b704e7.bindTooltip(
+                `<div>
+                     <b>Subzone_26</b><br>Planning_Area_6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_c4b48a11d8318152259d7e377d4b4b47 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b374ab882a077c5b8dff1d027a77a33e = $(`<div id="html_b374ab882a077c5b8dff1d027a77a33e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_26<br>             <b>规划区:</b> Planning_Area_6<br>             <b>地区:</b> CENTRAL REGION         </div>         </div>`)[0];
+                popup_c4b48a11d8318152259d7e377d4b4b47.setContent(html_b374ab882a077c5b8dff1d027a77a33e);
+            
+        
+
+        geo_json_5a06fad620f4417000630ea835b704e7.bindPopup(popup_c4b48a11d8318152259d7e377d4b4b47)
+        ;
+
+        
+    
+    
+            geo_json_5a06fad620f4417000630ea835b704e7.addTo(feature_group_3709c4d6853176ddadd8ff554541354d);
+        
+    
+        function geo_json_919c6c7756d84e1fb8a69fe1b4eeae94_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF6B6B", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_919c6c7756d84e1fb8a69fe1b4eeae94_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_919c6c7756d84e1fb8a69fe1b4eeae94 = L.geoJson(null, {
+                onEachFeature: geo_json_919c6c7756d84e1fb8a69fe1b4eeae94_onEachFeature,
+            
+                style: geo_json_919c6c7756d84e1fb8a69fe1b4eeae94_styler,
+            ...{
+}
+        });
+
+        function geo_json_919c6c7756d84e1fb8a69fe1b4eeae94_add (data) {
+            geo_json_919c6c7756d84e1fb8a69fe1b4eeae94
+                .addData(data);
+        }
+            geo_json_919c6c7756d84e1fb8a69fe1b4eeae94_add({"features": [{"geometry": {"coordinates": [[[103.74547091587579, 1.2632642385789519], [103.7654709158758, 1.2632642385789519], [103.7654709158758, 1.2832642385789519], [103.74547091587579, 1.2832642385789519], [103.74547091587579, 1.2632642385789519]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_919c6c7756d84e1fb8a69fe1b4eeae94.bindTooltip(
+                `<div>
+                     <b>Subzone_31</b><br>Planning_Area_7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_3e694668d3b96e88b94819bb5252a990 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_090abe3e799ada3c3fad61b1e2704559 = $(`<div id="html_090abe3e799ada3c3fad61b1e2704559" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_31<br>             <b>规划区:</b> Planning_Area_7<br>             <b>地区:</b> CENTRAL REGION         </div>         </div>`)[0];
+                popup_3e694668d3b96e88b94819bb5252a990.setContent(html_090abe3e799ada3c3fad61b1e2704559);
+            
+        
+
+        geo_json_919c6c7756d84e1fb8a69fe1b4eeae94.bindPopup(popup_3e694668d3b96e88b94819bb5252a990)
+        ;
+
+        
+    
+    
+            geo_json_919c6c7756d84e1fb8a69fe1b4eeae94.addTo(feature_group_3709c4d6853176ddadd8ff554541354d);
+        
+    
+        function geo_json_16b553ec008fc0ef5f77d78d9cf7fad7_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF6B6B", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_16b553ec008fc0ef5f77d78d9cf7fad7_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_16b553ec008fc0ef5f77d78d9cf7fad7 = L.geoJson(null, {
+                onEachFeature: geo_json_16b553ec008fc0ef5f77d78d9cf7fad7_onEachFeature,
+            
+                style: geo_json_16b553ec008fc0ef5f77d78d9cf7fad7_styler,
+            ...{
+}
+        });
+
+        function geo_json_16b553ec008fc0ef5f77d78d9cf7fad7_add (data) {
+            geo_json_16b553ec008fc0ef5f77d78d9cf7fad7
+                .addData(data);
+        }
+            geo_json_16b553ec008fc0ef5f77d78d9cf7fad7_add({"features": [{"geometry": {"coordinates": [[[103.89889790771866, 1.2436532340142266], [103.91889790771867, 1.2436532340142266], [103.91889790771867, 1.2636532340142266], [103.89889790771866, 1.2636532340142266], [103.89889790771866, 1.2436532340142266]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_16b553ec008fc0ef5f77d78d9cf7fad7.bindTooltip(
+                `<div>
+                     <b>Subzone_36</b><br>Planning_Area_8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_7ccdf0ea1045c97348002ef423ed7e6b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9b00d902acace67a45eeb0921b718247 = $(`<div id="html_9b00d902acace67a45eeb0921b718247" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_36<br>             <b>规划区:</b> Planning_Area_8<br>             <b>地区:</b> CENTRAL REGION         </div>         </div>`)[0];
+                popup_7ccdf0ea1045c97348002ef423ed7e6b.setContent(html_9b00d902acace67a45eeb0921b718247);
+            
+        
+
+        geo_json_16b553ec008fc0ef5f77d78d9cf7fad7.bindPopup(popup_7ccdf0ea1045c97348002ef423ed7e6b)
+        ;
+
+        
+    
+    
+            geo_json_16b553ec008fc0ef5f77d78d9cf7fad7.addTo(feature_group_3709c4d6853176ddadd8ff554541354d);
+        
+    
+        function geo_json_1e0242f179ff09a85f56da9b2a9890ad_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF6B6B", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_1e0242f179ff09a85f56da9b2a9890ad_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_1e0242f179ff09a85f56da9b2a9890ad = L.geoJson(null, {
+                onEachFeature: geo_json_1e0242f179ff09a85f56da9b2a9890ad_onEachFeature,
+            
+                style: geo_json_1e0242f179ff09a85f56da9b2a9890ad_styler,
+            ...{
+}
+        });
+
+        function geo_json_1e0242f179ff09a85f56da9b2a9890ad_add (data) {
+            geo_json_1e0242f179ff09a85f56da9b2a9890ad
+                .addData(data);
+        }
+            geo_json_1e0242f179ff09a85f56da9b2a9890ad_add({"features": [{"geometry": {"coordinates": [[[103.93524137035023, 1.3582904942434406], [103.95524137035024, 1.3582904942434406], [103.95524137035024, 1.3782904942434406], [103.93524137035023, 1.3782904942434406], [103.93524137035023, 1.3582904942434406]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_1e0242f179ff09a85f56da9b2a9890ad.bindTooltip(
+                `<div>
+                     <b>Subzone_41</b><br>Planning_Area_9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_7f05e6af7292a1f284185c296d1079cf = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c805acb57e0c6cd98ec8f25de77e68a4 = $(`<div id="html_c805acb57e0c6cd98ec8f25de77e68a4" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_41<br>             <b>规划区:</b> Planning_Area_9<br>             <b>地区:</b> CENTRAL REGION         </div>         </div>`)[0];
+                popup_7f05e6af7292a1f284185c296d1079cf.setContent(html_c805acb57e0c6cd98ec8f25de77e68a4);
+            
+        
+
+        geo_json_1e0242f179ff09a85f56da9b2a9890ad.bindPopup(popup_7f05e6af7292a1f284185c296d1079cf)
+        ;
+
+        
+    
+    
+            geo_json_1e0242f179ff09a85f56da9b2a9890ad.addTo(feature_group_3709c4d6853176ddadd8ff554541354d);
+        
+    
+        function geo_json_316324673f876dce468b9b1fd5fbe760_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FF6B6B", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_316324673f876dce468b9b1fd5fbe760_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_316324673f876dce468b9b1fd5fbe760 = L.geoJson(null, {
+                onEachFeature: geo_json_316324673f876dce468b9b1fd5fbe760_onEachFeature,
+            
+                style: geo_json_316324673f876dce468b9b1fd5fbe760_styler,
+            ...{
+}
+        });
+
+        function geo_json_316324673f876dce468b9b1fd5fbe760_add (data) {
+            geo_json_316324673f876dce468b9b1fd5fbe760
+                .addData(data);
+        }
+            geo_json_316324673f876dce468b9b1fd5fbe760_add({"features": [{"geometry": {"coordinates": [[[103.63783769837531, 1.3825760925502086], [103.65783769837532, 1.3825760925502086], [103.65783769837532, 1.4025760925502087], [103.63783769837531, 1.4025760925502087], [103.63783769837531, 1.3825760925502086]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_316324673f876dce468b9b1fd5fbe760.bindTooltip(
+                `<div>
+                     <b>Subzone_46</b><br>Planning_Area_10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_81382ae7ba1a7a5f4f4b14181ab6c726 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e5f1c48da33e7840aff5164a2b111845 = $(`<div id="html_e5f1c48da33e7840aff5164a2b111845" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_46<br>             <b>规划区:</b> Planning_Area_10<br>             <b>地区:</b> CENTRAL REGION         </div>         </div>`)[0];
+                popup_81382ae7ba1a7a5f4f4b14181ab6c726.setContent(html_e5f1c48da33e7840aff5164a2b111845);
+            
+        
+
+        geo_json_316324673f876dce468b9b1fd5fbe760.bindPopup(popup_81382ae7ba1a7a5f4f4b14181ab6c726)
+        ;
+
+        
+    
+    
+            geo_json_316324673f876dce468b9b1fd5fbe760.addTo(feature_group_3709c4d6853176ddadd8ff554541354d);
+        
+    
+            feature_group_3709c4d6853176ddadd8ff554541354d.addTo(map_94ea5c83e557da2595fa50e77b82c9fa);
+        
+    
+            var feature_group_89a23d987a5fb0f872556603773232c5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_d249ac49c50e0acbb97db2dc0c5f8052_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#4ECDC4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_d249ac49c50e0acbb97db2dc0c5f8052_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_d249ac49c50e0acbb97db2dc0c5f8052 = L.geoJson(null, {
+                onEachFeature: geo_json_d249ac49c50e0acbb97db2dc0c5f8052_onEachFeature,
+            
+                style: geo_json_d249ac49c50e0acbb97db2dc0c5f8052_styler,
+            ...{
+}
+        });
+
+        function geo_json_d249ac49c50e0acbb97db2dc0c5f8052_add (data) {
+            geo_json_d249ac49c50e0acbb97db2dc0c5f8052
+                .addData(data);
+        }
+            geo_json_d249ac49c50e0acbb97db2dc0c5f8052_add({"features": [{"geometry": {"coordinates": [[[103.88279757672456, 1.3516377907331998], [103.90279757672457, 1.3516377907331998], [103.90279757672457, 1.3716377907331998], [103.88279757672456, 1.3716377907331998], [103.88279757672456, 1.3516377907331998]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_d249ac49c50e0acbb97db2dc0c5f8052.bindTooltip(
+                `<div>
+                     <b>Subzone_2</b><br>Planning_Area_1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_69584fb27dc270a4aaf2190dbb4b212a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_68af93811156be0ee09f1e6eb832d29b = $(`<div id="html_68af93811156be0ee09f1e6eb832d29b" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_2<br>             <b>规划区:</b> Planning_Area_1<br>             <b>地区:</b> EAST REGION         </div>         </div>`)[0];
+                popup_69584fb27dc270a4aaf2190dbb4b212a.setContent(html_68af93811156be0ee09f1e6eb832d29b);
+            
+        
+
+        geo_json_d249ac49c50e0acbb97db2dc0c5f8052.bindPopup(popup_69584fb27dc270a4aaf2190dbb4b212a)
+        ;
+
+        
+    
+    
+            geo_json_d249ac49c50e0acbb97db2dc0c5f8052.addTo(feature_group_89a23d987a5fb0f872556603773232c5);
+        
+    
+        function geo_json_7762245ec6e47ce2cb10aac564ffa384_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#4ECDC4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_7762245ec6e47ce2cb10aac564ffa384_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_7762245ec6e47ce2cb10aac564ffa384 = L.geoJson(null, {
+                onEachFeature: geo_json_7762245ec6e47ce2cb10aac564ffa384_onEachFeature,
+            
+                style: geo_json_7762245ec6e47ce2cb10aac564ffa384_styler,
+            ...{
+}
+        });
+
+        function geo_json_7762245ec6e47ce2cb10aac564ffa384_add (data) {
+            geo_json_7762245ec6e47ce2cb10aac564ffa384
+                .addData(data);
+        }
+            geo_json_7762245ec6e47ce2cb10aac564ffa384_add({"features": [{"geometry": {"coordinates": [[[103.92297705632016, 1.2473315598831345], [103.94297705632017, 1.2473315598831345], [103.94297705632017, 1.2673315598831345], [103.92297705632016, 1.2673315598831345], [103.92297705632016, 1.2473315598831345]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_7762245ec6e47ce2cb10aac564ffa384.bindTooltip(
+                `<div>
+                     <b>Subzone_7</b><br>Planning_Area_2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_979bb4e4592e4624b6b5215c5da777f7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0d072ea563091f6529b09b5130fd9ce9 = $(`<div id="html_0d072ea563091f6529b09b5130fd9ce9" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_7<br>             <b>规划区:</b> Planning_Area_2<br>             <b>地区:</b> EAST REGION         </div>         </div>`)[0];
+                popup_979bb4e4592e4624b6b5215c5da777f7.setContent(html_0d072ea563091f6529b09b5130fd9ce9);
+            
+        
+
+        geo_json_7762245ec6e47ce2cb10aac564ffa384.bindPopup(popup_979bb4e4592e4624b6b5215c5da777f7)
+        ;
+
+        
+    
+    
+            geo_json_7762245ec6e47ce2cb10aac564ffa384.addTo(feature_group_89a23d987a5fb0f872556603773232c5);
+        
+    
+        function geo_json_0be46d1b9494340f0f660fad92791732_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#4ECDC4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_0be46d1b9494340f0f660fad92791732_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_0be46d1b9494340f0f660fad92791732 = L.geoJson(null, {
+                onEachFeature: geo_json_0be46d1b9494340f0f660fad92791732_onEachFeature,
+            
+                style: geo_json_0be46d1b9494340f0f660fad92791732_styler,
+            ...{
+}
+        });
+
+        function geo_json_0be46d1b9494340f0f660fad92791732_add (data) {
+            geo_json_0be46d1b9494340f0f660fad92791732
+                .addData(data);
+        }
+            geo_json_0be46d1b9494340f0f660fad92791732_add({"features": [{"geometry": {"coordinates": [[[103.70685785941407, 1.2889176976892966], [103.72685785941408, 1.2889176976892966], [103.72685785941408, 1.3089176976892967], [103.70685785941407, 1.3089176976892967], [103.70685785941407, 1.2889176976892966]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_0be46d1b9494340f0f660fad92791732.bindTooltip(
+                `<div>
+                     <b>Subzone_12</b><br>Planning_Area_3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_51f8b3dde1db7dc3947d508013333407 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dc4e2173b62b4dea8b0301d93514ab78 = $(`<div id="html_dc4e2173b62b4dea8b0301d93514ab78" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_12<br>             <b>规划区:</b> Planning_Area_3<br>             <b>地区:</b> EAST REGION         </div>         </div>`)[0];
+                popup_51f8b3dde1db7dc3947d508013333407.setContent(html_dc4e2173b62b4dea8b0301d93514ab78);
+            
+        
+
+        geo_json_0be46d1b9494340f0f660fad92791732.bindPopup(popup_51f8b3dde1db7dc3947d508013333407)
+        ;
+
+        
+    
+    
+            geo_json_0be46d1b9494340f0f660fad92791732.addTo(feature_group_89a23d987a5fb0f872556603773232c5);
+        
+    
+        function geo_json_f63447f3673550119d7bf8a161aed79f_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#4ECDC4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_f63447f3673550119d7bf8a161aed79f_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_f63447f3673550119d7bf8a161aed79f = L.geoJson(null, {
+                onEachFeature: geo_json_f63447f3673550119d7bf8a161aed79f_onEachFeature,
+            
+                style: geo_json_f63447f3673550119d7bf8a161aed79f_styler,
+            ...{
+}
+        });
+
+        function geo_json_f63447f3673550119d7bf8a161aed79f_add (data) {
+            geo_json_f63447f3673550119d7bf8a161aed79f
+                .addData(data);
+        }
+            geo_json_f63447f3673550119d7bf8a161aed79f_add({"features": [{"geometry": {"coordinates": [[[103.6160206371941, 1.4461990950584], [103.63602063719411, 1.4461990950584], [103.63602063719411, 1.4661990950584], [103.6160206371941, 1.4661990950584], [103.6160206371941, 1.4461990950584]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_f63447f3673550119d7bf8a161aed79f.bindTooltip(
+                `<div>
+                     <b>Subzone_17</b><br>Planning_Area_4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_5bf751fe234bb5177b18c299a182e832 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_476234c034d7cb8afb0c148773052b0c = $(`<div id="html_476234c034d7cb8afb0c148773052b0c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_17<br>             <b>规划区:</b> Planning_Area_4<br>             <b>地区:</b> EAST REGION         </div>         </div>`)[0];
+                popup_5bf751fe234bb5177b18c299a182e832.setContent(html_476234c034d7cb8afb0c148773052b0c);
+            
+        
+
+        geo_json_f63447f3673550119d7bf8a161aed79f.bindPopup(popup_5bf751fe234bb5177b18c299a182e832)
+        ;
+
+        
+    
+    
+            geo_json_f63447f3673550119d7bf8a161aed79f.addTo(feature_group_89a23d987a5fb0f872556603773232c5);
+        
+    
+        function geo_json_d3d0357c7be4a901bc2a0a62fe5aa449_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#4ECDC4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_d3d0357c7be4a901bc2a0a62fe5aa449_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_d3d0357c7be4a901bc2a0a62fe5aa449 = L.geoJson(null, {
+                onEachFeature: geo_json_d3d0357c7be4a901bc2a0a62fe5aa449_onEachFeature,
+            
+                style: geo_json_d3d0357c7be4a901bc2a0a62fe5aa449_styler,
+            ...{
+}
+        });
+
+        function geo_json_d3d0357c7be4a901bc2a0a62fe5aa449_add (data) {
+            geo_json_d3d0357c7be4a901bc2a0a62fe5aa449
+                .addData(data);
+        }
+            geo_json_d3d0357c7be4a901bc2a0a62fe5aa449_add({"features": [{"geometry": {"coordinates": [[[103.60375540844608, 1.435516508561271], [103.62375540844609, 1.435516508561271], [103.62375540844609, 1.4555165085612711], [103.60375540844608, 1.4555165085612711], [103.60375540844608, 1.435516508561271]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_d3d0357c7be4a901bc2a0a62fe5aa449.bindTooltip(
+                `<div>
+                     <b>Subzone_22</b><br>Planning_Area_5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_b311f0dfaa4f675b09a98c295954f159 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_591bd320cc84a0d9978059b601cda1d5 = $(`<div id="html_591bd320cc84a0d9978059b601cda1d5" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_22<br>             <b>规划区:</b> Planning_Area_5<br>             <b>地区:</b> EAST REGION         </div>         </div>`)[0];
+                popup_b311f0dfaa4f675b09a98c295954f159.setContent(html_591bd320cc84a0d9978059b601cda1d5);
+            
+        
+
+        geo_json_d3d0357c7be4a901bc2a0a62fe5aa449.bindPopup(popup_b311f0dfaa4f675b09a98c295954f159)
+        ;
+
+        
+    
+    
+            geo_json_d3d0357c7be4a901bc2a0a62fe5aa449.addTo(feature_group_89a23d987a5fb0f872556603773232c5);
+        
+    
+        function geo_json_e1656ec339b47feddf06ea7556f09a23_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#4ECDC4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_e1656ec339b47feddf06ea7556f09a23_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_e1656ec339b47feddf06ea7556f09a23 = L.geoJson(null, {
+                onEachFeature: geo_json_e1656ec339b47feddf06ea7556f09a23_onEachFeature,
+            
+                style: geo_json_e1656ec339b47feddf06ea7556f09a23_styler,
+            ...{
+}
+        });
+
+        function geo_json_e1656ec339b47feddf06ea7556f09a23_add (data) {
+            geo_json_e1656ec339b47feddf06ea7556f09a23
+                .addData(data);
+        }
+            geo_json_e1656ec339b47feddf06ea7556f09a23_add({"features": [{"geometry": {"coordinates": [[[103.96579957662567, 1.4316033846154652], [103.98579957662568, 1.4316033846154652], [103.98579957662568, 1.4516033846154652], [103.96579957662567, 1.4516033846154652], [103.96579957662567, 1.4316033846154652]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_e1656ec339b47feddf06ea7556f09a23.bindTooltip(
+                `<div>
+                     <b>Subzone_27</b><br>Planning_Area_6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_00775c6c7548166346557366848ae488 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_59d499081207df9cbff7b8403e6e8e77 = $(`<div id="html_59d499081207df9cbff7b8403e6e8e77" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_27<br>             <b>规划区:</b> Planning_Area_6<br>             <b>地区:</b> EAST REGION         </div>         </div>`)[0];
+                popup_00775c6c7548166346557366848ae488.setContent(html_59d499081207df9cbff7b8403e6e8e77);
+            
+        
+
+        geo_json_e1656ec339b47feddf06ea7556f09a23.bindPopup(popup_00775c6c7548166346557366848ae488)
+        ;
+
+        
+    
+    
+            geo_json_e1656ec339b47feddf06ea7556f09a23.addTo(feature_group_89a23d987a5fb0f872556603773232c5);
+        
+    
+        function geo_json_d16738ae9817549bb9b449118390e976_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#4ECDC4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_d16738ae9817549bb9b449118390e976_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_d16738ae9817549bb9b449118390e976 = L.geoJson(null, {
+                onEachFeature: geo_json_d16738ae9817549bb9b449118390e976_onEachFeature,
+            
+                style: geo_json_d16738ae9817549bb9b449118390e976_styler,
+            ...{
+}
+        });
+
+        function geo_json_d16738ae9817549bb9b449118390e976_add (data) {
+            geo_json_d16738ae9817549bb9b449118390e976
+                .addData(data);
+        }
+            geo_json_d16738ae9817549bb9b449118390e976_add({"features": [{"geometry": {"coordinates": [[[103.92149500366077, 1.286323398207269], [103.94149500366078, 1.286323398207269], [103.94149500366078, 1.306323398207269], [103.92149500366077, 1.306323398207269], [103.92149500366077, 1.286323398207269]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_d16738ae9817549bb9b449118390e976.bindTooltip(
+                `<div>
+                     <b>Subzone_32</b><br>Planning_Area_7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_99d38e678ee73eb8a4823c0136b3f1f5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7cc804882c8422ba70bdd590abfb6d69 = $(`<div id="html_7cc804882c8422ba70bdd590abfb6d69" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_32<br>             <b>规划区:</b> Planning_Area_7<br>             <b>地区:</b> EAST REGION         </div>         </div>`)[0];
+                popup_99d38e678ee73eb8a4823c0136b3f1f5.setContent(html_7cc804882c8422ba70bdd590abfb6d69);
+            
+        
+
+        geo_json_d16738ae9817549bb9b449118390e976.bindPopup(popup_99d38e678ee73eb8a4823c0136b3f1f5)
+        ;
+
+        
+    
+    
+            geo_json_d16738ae9817549bb9b449118390e976.addTo(feature_group_89a23d987a5fb0f872556603773232c5);
+        
+    
+        function geo_json_253ab4902984feef1a87de1b0b5e5120_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#4ECDC4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_253ab4902984feef1a87de1b0b5e5120_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_253ab4902984feef1a87de1b0b5e5120 = L.geoJson(null, {
+                onEachFeature: geo_json_253ab4902984feef1a87de1b0b5e5120_onEachFeature,
+            
+                style: geo_json_253ab4902984feef1a87de1b0b5e5120_styler,
+            ...{
+}
+        });
+
+        function geo_json_253ab4902984feef1a87de1b0b5e5120_add (data) {
+            geo_json_253ab4902984feef1a87de1b0b5e5120
+                .addData(data);
+        }
+            geo_json_253ab4902984feef1a87de1b0b5e5120_add({"features": [{"geometry": {"coordinates": [[[103.59220884684943, 1.4101745856828052], [103.61220884684944, 1.4101745856828052], [103.61220884684944, 1.4301745856828052], [103.59220884684943, 1.4301745856828052], [103.59220884684943, 1.4101745856828052]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_253ab4902984feef1a87de1b0b5e5120.bindTooltip(
+                `<div>
+                     <b>Subzone_37</b><br>Planning_Area_8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_babdab5e4d2496a2546348d18489eb3f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_160842db2690768c7f12d440207b875b = $(`<div id="html_160842db2690768c7f12d440207b875b" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_37<br>             <b>规划区:</b> Planning_Area_8<br>             <b>地区:</b> EAST REGION         </div>         </div>`)[0];
+                popup_babdab5e4d2496a2546348d18489eb3f.setContent(html_160842db2690768c7f12d440207b875b);
+            
+        
+
+        geo_json_253ab4902984feef1a87de1b0b5e5120.bindPopup(popup_babdab5e4d2496a2546348d18489eb3f)
+        ;
+
+        
+    
+    
+            geo_json_253ab4902984feef1a87de1b0b5e5120.addTo(feature_group_89a23d987a5fb0f872556603773232c5);
+        
+    
+        function geo_json_e189e227a6b2afa8d40a493cc9003203_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#4ECDC4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_e189e227a6b2afa8d40a493cc9003203_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_e189e227a6b2afa8d40a493cc9003203 = L.geoJson(null, {
+                onEachFeature: geo_json_e189e227a6b2afa8d40a493cc9003203_onEachFeature,
+            
+                style: geo_json_e189e227a6b2afa8d40a493cc9003203_styler,
+            ...{
+}
+        });
+
+        function geo_json_e189e227a6b2afa8d40a493cc9003203_add (data) {
+            geo_json_e189e227a6b2afa8d40a493cc9003203
+                .addData(data);
+        }
+            geo_json_e189e227a6b2afa8d40a493cc9003203_add({"features": [{"geometry": {"coordinates": [[[103.72235920994105, 1.2071607545772263], [103.74235920994106, 1.2071607545772263], [103.74235920994106, 1.2271607545772263], [103.72235920994105, 1.2271607545772263], [103.72235920994105, 1.2071607545772263]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_e189e227a6b2afa8d40a493cc9003203.bindTooltip(
+                `<div>
+                     <b>Subzone_42</b><br>Planning_Area_9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_82a89fe249afd1b9d6c17aa0145d59d9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_afb8713a042a3262807e757186bfbc1a = $(`<div id="html_afb8713a042a3262807e757186bfbc1a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_42<br>             <b>规划区:</b> Planning_Area_9<br>             <b>地区:</b> EAST REGION         </div>         </div>`)[0];
+                popup_82a89fe249afd1b9d6c17aa0145d59d9.setContent(html_afb8713a042a3262807e757186bfbc1a);
+            
+        
+
+        geo_json_e189e227a6b2afa8d40a493cc9003203.bindPopup(popup_82a89fe249afd1b9d6c17aa0145d59d9)
+        ;
+
+        
+    
+    
+            geo_json_e189e227a6b2afa8d40a493cc9003203.addTo(feature_group_89a23d987a5fb0f872556603773232c5);
+        
+    
+        function geo_json_4d44d66b6e07a35fd0d33b752175f198_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#4ECDC4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_4d44d66b6e07a35fd0d33b752175f198_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_4d44d66b6e07a35fd0d33b752175f198 = L.geoJson(null, {
+                onEachFeature: geo_json_4d44d66b6e07a35fd0d33b752175f198_onEachFeature,
+            
+                style: geo_json_4d44d66b6e07a35fd0d33b752175f198_styler,
+            ...{
+}
+        });
+
+        function geo_json_4d44d66b6e07a35fd0d33b752175f198_add (data) {
+            geo_json_4d44d66b6e07a35fd0d33b752175f198
+                .addData(data);
+        }
+            geo_json_4d44d66b6e07a35fd0d33b752175f198_add({"features": [{"geometry": {"coordinates": [[[103.89431401944675, 1.341544843343764], [103.91431401944676, 1.341544843343764], [103.91431401944676, 1.361544843343764], [103.89431401944675, 1.361544843343764], [103.89431401944675, 1.341544843343764]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_4d44d66b6e07a35fd0d33b752175f198.bindTooltip(
+                `<div>
+                     <b>Subzone_47</b><br>Planning_Area_10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_aae8230cb6cbe48af0b1645ee7414617 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0e5a89edcf79ebffce570121c79857d7 = $(`<div id="html_0e5a89edcf79ebffce570121c79857d7" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_47<br>             <b>规划区:</b> Planning_Area_10<br>             <b>地区:</b> EAST REGION         </div>         </div>`)[0];
+                popup_aae8230cb6cbe48af0b1645ee7414617.setContent(html_0e5a89edcf79ebffce570121c79857d7);
+            
+        
+
+        geo_json_4d44d66b6e07a35fd0d33b752175f198.bindPopup(popup_aae8230cb6cbe48af0b1645ee7414617)
+        ;
+
+        
+    
+    
+            geo_json_4d44d66b6e07a35fd0d33b752175f198.addTo(feature_group_89a23d987a5fb0f872556603773232c5);
+        
+    
+            feature_group_89a23d987a5fb0f872556603773232c5.addTo(map_94ea5c83e557da2595fa50e77b82c9fa);
+        
+    
+            var feature_group_a1d495c7c360fcde99f016079a90ec11 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_e13b4d0349c7c77e752c81906f3fb053_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#45B7D1", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_e13b4d0349c7c77e752c81906f3fb053_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_e13b4d0349c7c77e752c81906f3fb053 = L.geoJson(null, {
+                onEachFeature: geo_json_e13b4d0349c7c77e752c81906f3fb053_onEachFeature,
+            
+                style: geo_json_e13b4d0349c7c77e752c81906f3fb053_styler,
+            ...{
+}
+        });
+
+        function geo_json_e13b4d0349c7c77e752c81906f3fb053_add (data) {
+            geo_json_e13b4d0349c7c77e752c81906f3fb053
+                .addData(data);
+        }
+            geo_json_e13b4d0349c7c77e752c81906f3fb053_add({"features": [{"geometry": {"coordinates": [[[103.65240745617696, 1.2321185204907747], [103.67240745617697, 1.2321185204907747], [103.67240745617697, 1.2521185204907748], [103.65240745617696, 1.2521185204907748], [103.65240745617696, 1.2321185204907747]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_e13b4d0349c7c77e752c81906f3fb053.bindTooltip(
+                `<div>
+                     <b>Subzone_3</b><br>Planning_Area_1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_a55ee6ef47b33eb50424882ab3e824bb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8451a887c40233b6fdb5ea103f4856ae = $(`<div id="html_8451a887c40233b6fdb5ea103f4856ae" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_3<br>             <b>规划区:</b> Planning_Area_1<br>             <b>地区:</b> NORTH REGION         </div>         </div>`)[0];
+                popup_a55ee6ef47b33eb50424882ab3e824bb.setContent(html_8451a887c40233b6fdb5ea103f4856ae);
+            
+        
+
+        geo_json_e13b4d0349c7c77e752c81906f3fb053.bindPopup(popup_a55ee6ef47b33eb50424882ab3e824bb)
+        ;
+
+        
+    
+    
+            geo_json_e13b4d0349c7c77e752c81906f3fb053.addTo(feature_group_a1d495c7c360fcde99f016079a90ec11);
+        
+    
+        function geo_json_69332f187521cbb3ba64295d711bdeca_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#45B7D1", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_69332f187521cbb3ba64295d711bdeca_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_69332f187521cbb3ba64295d711bdeca = L.geoJson(null, {
+                onEachFeature: geo_json_69332f187521cbb3ba64295d711bdeca_onEachFeature,
+            
+                style: geo_json_69332f187521cbb3ba64295d711bdeca_styler,
+            ...{
+}
+        });
+
+        function geo_json_69332f187521cbb3ba64295d711bdeca_add (data) {
+            geo_json_69332f187521cbb3ba64295d711bdeca
+                .addData(data);
+        }
+            geo_json_69332f187521cbb3ba64295d711bdeca_add({"features": [{"geometry": {"coordinates": [[[103.66272998688284, 1.239519217660427], [103.68272998688285, 1.239519217660427], [103.68272998688285, 1.259519217660427], [103.66272998688284, 1.259519217660427], [103.66272998688284, 1.239519217660427]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_69332f187521cbb3ba64295d711bdeca.bindTooltip(
+                `<div>
+                     <b>Subzone_8</b><br>Planning_Area_2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_8290734efb09f1690809caee98aae216 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e12bc9c87ac137a9509a9cb334773755 = $(`<div id="html_e12bc9c87ac137a9509a9cb334773755" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_8<br>             <b>规划区:</b> Planning_Area_2<br>             <b>地区:</b> NORTH REGION         </div>         </div>`)[0];
+                popup_8290734efb09f1690809caee98aae216.setContent(html_e12bc9c87ac137a9509a9cb334773755);
+            
+        
+
+        geo_json_69332f187521cbb3ba64295d711bdeca.bindPopup(popup_8290734efb09f1690809caee98aae216)
+        ;
+
+        
+    
+    
+            geo_json_69332f187521cbb3ba64295d711bdeca.addTo(feature_group_a1d495c7c360fcde99f016079a90ec11);
+        
+    
+        function geo_json_dc6faa1552a1eee3027f2a7d60c411ea_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#45B7D1", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_dc6faa1552a1eee3027f2a7d60c411ea_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_dc6faa1552a1eee3027f2a7d60c411ea = L.geoJson(null, {
+                onEachFeature: geo_json_dc6faa1552a1eee3027f2a7d60c411ea_onEachFeature,
+            
+                style: geo_json_dc6faa1552a1eee3027f2a7d60c411ea_styler,
+            ...{
+}
+        });
+
+        function geo_json_dc6faa1552a1eee3027f2a7d60c411ea_add (data) {
+            geo_json_dc6faa1552a1eee3027f2a7d60c411ea
+                .addData(data);
+        }
+            geo_json_dc6faa1552a1eee3027f2a7d60c411ea_add({"features": [{"geometry": {"coordinates": [[[103.7724279936868, 1.4019975095761137], [103.79242799368681, 1.4019975095761137], [103.79242799368681, 1.4219975095761137], [103.7724279936868, 1.4219975095761137], [103.7724279936868, 1.4019975095761137]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_dc6faa1552a1eee3027f2a7d60c411ea.bindTooltip(
+                `<div>
+                     <b>Subzone_13</b><br>Planning_Area_3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_cb56bea2b929832c543d3120fadd382d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1bcd3acd64c20b5158a5076e2d8c9a42 = $(`<div id="html_1bcd3acd64c20b5158a5076e2d8c9a42" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_13<br>             <b>规划区:</b> Planning_Area_3<br>             <b>地区:</b> NORTH REGION         </div>         </div>`)[0];
+                popup_cb56bea2b929832c543d3120fadd382d.setContent(html_1bcd3acd64c20b5158a5076e2d8c9a42);
+            
+        
+
+        geo_json_dc6faa1552a1eee3027f2a7d60c411ea.bindPopup(popup_cb56bea2b929832c543d3120fadd382d)
+        ;
+
+        
+    
+    
+            geo_json_dc6faa1552a1eee3027f2a7d60c411ea.addTo(feature_group_a1d495c7c360fcde99f016079a90ec11);
+        
+    
+        function geo_json_b6c4d19d11aaacffc881238d0bf9e9e3_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#45B7D1", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_b6c4d19d11aaacffc881238d0bf9e9e3_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_b6c4d19d11aaacffc881238d0bf9e9e3 = L.geoJson(null, {
+                onEachFeature: geo_json_b6c4d19d11aaacffc881238d0bf9e9e3_onEachFeature,
+            
+                style: geo_json_b6c4d19d11aaacffc881238d0bf9e9e3_styler,
+            ...{
+}
+        });
+
+        function geo_json_b6c4d19d11aaacffc881238d0bf9e9e3_add (data) {
+            geo_json_b6c4d19d11aaacffc881238d0bf9e9e3
+                .addData(data);
+        }
+            geo_json_b6c4d19d11aaacffc881238d0bf9e9e3_add({"features": [{"geometry": {"coordinates": [[[103.97625281322982, 1.4082672839914445], [103.99625281322983, 1.4082672839914445], [103.99625281322983, 1.4282672839914445], [103.97625281322982, 1.4282672839914445], [103.97625281322982, 1.4082672839914445]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_b6c4d19d11aaacffc881238d0bf9e9e3.bindTooltip(
+                `<div>
+                     <b>Subzone_18</b><br>Planning_Area_4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_fc2474d0b664c2af29f8b69214f4ae37 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4ce904347e040b6ad542002fbdf76863 = $(`<div id="html_4ce904347e040b6ad542002fbdf76863" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_18<br>             <b>规划区:</b> Planning_Area_4<br>             <b>地区:</b> NORTH REGION         </div>         </div>`)[0];
+                popup_fc2474d0b664c2af29f8b69214f4ae37.setContent(html_4ce904347e040b6ad542002fbdf76863);
+            
+        
+
+        geo_json_b6c4d19d11aaacffc881238d0bf9e9e3.bindPopup(popup_fc2474d0b664c2af29f8b69214f4ae37)
+        ;
+
+        
+    
+    
+            geo_json_b6c4d19d11aaacffc881238d0bf9e9e3.addTo(feature_group_a1d495c7c360fcde99f016079a90ec11);
+        
+    
+        function geo_json_20ddadbee5a93942b0ef4ad4828ef841_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#45B7D1", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_20ddadbee5a93942b0ef4ad4828ef841_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_20ddadbee5a93942b0ef4ad4828ef841 = L.geoJson(null, {
+                onEachFeature: geo_json_20ddadbee5a93942b0ef4ad4828ef841_onEachFeature,
+            
+                style: geo_json_20ddadbee5a93942b0ef4ad4828ef841_styler,
+            ...{
+}
+        });
+
+        function geo_json_20ddadbee5a93942b0ef4ad4828ef841_add (data) {
+            geo_json_20ddadbee5a93942b0ef4ad4828ef841
+                .addData(data);
+        }
+            geo_json_20ddadbee5a93942b0ef4ad4828ef841_add({"features": [{"geometry": {"coordinates": [[[103.69351199264, 1.3688810167755752], [103.71351199264001, 1.3688810167755752], [103.71351199264001, 1.3888810167755752], [103.69351199264, 1.3888810167755752], [103.69351199264, 1.3688810167755752]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_20ddadbee5a93942b0ef4ad4828ef841.bindTooltip(
+                `<div>
+                     <b>Subzone_23</b><br>Planning_Area_5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_24405fd4fdcda074167fbee9401b34a0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bbc0baed0165339a91faa6ffeb8e42c3 = $(`<div id="html_bbc0baed0165339a91faa6ffeb8e42c3" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_23<br>             <b>规划区:</b> Planning_Area_5<br>             <b>地区:</b> NORTH REGION         </div>         </div>`)[0];
+                popup_24405fd4fdcda074167fbee9401b34a0.setContent(html_bbc0baed0165339a91faa6ffeb8e42c3);
+            
+        
+
+        geo_json_20ddadbee5a93942b0ef4ad4828ef841.bindPopup(popup_24405fd4fdcda074167fbee9401b34a0)
+        ;
+
+        
+    
+    
+            geo_json_20ddadbee5a93942b0ef4ad4828ef841.addTo(feature_group_a1d495c7c360fcde99f016079a90ec11);
+        
+    
+        function geo_json_4ffe9d5a180ff5e911c42657f205743f_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#45B7D1", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_4ffe9d5a180ff5e911c42657f205743f_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_4ffe9d5a180ff5e911c42657f205743f = L.geoJson(null, {
+                onEachFeature: geo_json_4ffe9d5a180ff5e911c42657f205743f_onEachFeature,
+            
+                style: geo_json_4ffe9d5a180ff5e911c42657f205743f_styler,
+            ...{
+}
+        });
+
+        function geo_json_4ffe9d5a180ff5e911c42657f205743f_add (data) {
+            geo_json_4ffe9d5a180ff5e911c42657f205743f
+                .addData(data);
+        }
+            geo_json_4ffe9d5a180ff5e911c42657f205743f_add({"features": [{"geometry": {"coordinates": [[[103.82915999152442, 1.4389060434562415], [103.84915999152443, 1.4389060434562415], [103.84915999152443, 1.4589060434562415], [103.82915999152442, 1.4589060434562415], [103.82915999152442, 1.4389060434562415]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_4ffe9d5a180ff5e911c42657f205743f.bindTooltip(
+                `<div>
+                     <b>Subzone_28</b><br>Planning_Area_6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_87377f61f146076b1544617faa204a73 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8bdd6041658108e056a3c2d6eef86dea = $(`<div id="html_8bdd6041658108e056a3c2d6eef86dea" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_28<br>             <b>规划区:</b> Planning_Area_6<br>             <b>地区:</b> NORTH REGION         </div>         </div>`)[0];
+                popup_87377f61f146076b1544617faa204a73.setContent(html_8bdd6041658108e056a3c2d6eef86dea);
+            
+        
+
+        geo_json_4ffe9d5a180ff5e911c42657f205743f.bindPopup(popup_87377f61f146076b1544617faa204a73)
+        ;
+
+        
+    
+    
+            geo_json_4ffe9d5a180ff5e911c42657f205743f.addTo(feature_group_a1d495c7c360fcde99f016079a90ec11);
+        
+    
+        function geo_json_5848f00efad2f6b2aeb04697643d6899_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#45B7D1", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_5848f00efad2f6b2aeb04697643d6899_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_5848f00efad2f6b2aeb04697643d6899 = L.geoJson(null, {
+                onEachFeature: geo_json_5848f00efad2f6b2aeb04697643d6899_onEachFeature,
+            
+                style: geo_json_5848f00efad2f6b2aeb04697643d6899_styler,
+            ...{
+}
+        });
+
+        function geo_json_5848f00efad2f6b2aeb04697643d6899_add (data) {
+            geo_json_5848f00efad2f6b2aeb04697643d6899
+                .addData(data);
+        }
+            geo_json_5848f00efad2f6b2aeb04697643d6899_add({"features": [{"geometry": {"coordinates": [[[103.70237380387495, 1.336527942452727], [103.72237380387496, 1.336527942452727], [103.72237380387496, 1.356527942452727], [103.70237380387495, 1.356527942452727], [103.70237380387495, 1.336527942452727]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_5848f00efad2f6b2aeb04697643d6899.bindTooltip(
+                `<div>
+                     <b>Subzone_33</b><br>Planning_Area_7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_13865619fdde899546ce20a974b35619 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_94e087df2140a9f50ab73fb0fb4f5b80 = $(`<div id="html_94e087df2140a9f50ab73fb0fb4f5b80" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_33<br>             <b>规划区:</b> Planning_Area_7<br>             <b>地区:</b> NORTH REGION         </div>         </div>`)[0];
+                popup_13865619fdde899546ce20a974b35619.setContent(html_94e087df2140a9f50ab73fb0fb4f5b80);
+            
+        
+
+        geo_json_5848f00efad2f6b2aeb04697643d6899.bindPopup(popup_13865619fdde899546ce20a974b35619)
+        ;
+
+        
+    
+    
+            geo_json_5848f00efad2f6b2aeb04697643d6899.addTo(feature_group_a1d495c7c360fcde99f016079a90ec11);
+        
+    
+        function geo_json_a808c93f5b118957943bdee13c3116a5_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#45B7D1", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_a808c93f5b118957943bdee13c3116a5_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_a808c93f5b118957943bdee13c3116a5 = L.geoJson(null, {
+                onEachFeature: geo_json_a808c93f5b118957943bdee13c3116a5_onEachFeature,
+            
+                style: geo_json_a808c93f5b118957943bdee13c3116a5_styler,
+            ...{
+}
+        });
+
+        function geo_json_a808c93f5b118957943bdee13c3116a5_add (data) {
+            geo_json_a808c93f5b118957943bdee13c3116a5
+                .addData(data);
+        }
+            geo_json_a808c93f5b118957943bdee13c3116a5_add({"features": [{"geometry": {"coordinates": [[[103.87274293753904, 1.3868319353710665], [103.89274293753905, 1.3868319353710665], [103.89274293753905, 1.4068319353710665], [103.87274293753904, 1.4068319353710665], [103.87274293753904, 1.3868319353710665]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_a808c93f5b118957943bdee13c3116a5.bindTooltip(
+                `<div>
+                     <b>Subzone_38</b><br>Planning_Area_8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_5957f72622e85ce1d7622d73dede056d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7dcde189e11439782b8143432a6f7fcd = $(`<div id="html_7dcde189e11439782b8143432a6f7fcd" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_38<br>             <b>规划区:</b> Planning_Area_8<br>             <b>地区:</b> NORTH REGION         </div>         </div>`)[0];
+                popup_5957f72622e85ce1d7622d73dede056d.setContent(html_7dcde189e11439782b8143432a6f7fcd);
+            
+        
+
+        geo_json_a808c93f5b118957943bdee13c3116a5.bindPopup(popup_5957f72622e85ce1d7622d73dede056d)
+        ;
+
+        
+    
+    
+            geo_json_a808c93f5b118957943bdee13c3116a5.addTo(feature_group_a1d495c7c360fcde99f016079a90ec11);
+        
+    
+        function geo_json_c6f6a33edd373546089e841c00686194_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#45B7D1", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_c6f6a33edd373546089e841c00686194_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_c6f6a33edd373546089e841c00686194 = L.geoJson(null, {
+                onEachFeature: geo_json_c6f6a33edd373546089e841c00686194_onEachFeature,
+            
+                style: geo_json_c6f6a33edd373546089e841c00686194_styler,
+            ...{
+}
+        });
+
+        function geo_json_c6f6a33edd373546089e841c00686194_add (data) {
+            geo_json_c6f6a33edd373546089e841c00686194
+                .addData(data);
+        }
+            geo_json_c6f6a33edd373546089e841c00686194_add({"features": [{"geometry": {"coordinates": [[[103.71439292868625, 1.2777994969472217], [103.73439292868626, 1.2777994969472217], [103.73439292868626, 1.2977994969472217], [103.71439292868625, 1.2977994969472217], [103.71439292868625, 1.2777994969472217]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_c6f6a33edd373546089e841c00686194.bindTooltip(
+                `<div>
+                     <b>Subzone_43</b><br>Planning_Area_9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_c0b8f8941101ea5e4767eebba3563139 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b84b978e567db8f3205aa1bd3d6ad811 = $(`<div id="html_b84b978e567db8f3205aa1bd3d6ad811" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_43<br>             <b>规划区:</b> Planning_Area_9<br>             <b>地区:</b> NORTH REGION         </div>         </div>`)[0];
+                popup_c0b8f8941101ea5e4767eebba3563139.setContent(html_b84b978e567db8f3205aa1bd3d6ad811);
+            
+        
+
+        geo_json_c6f6a33edd373546089e841c00686194.bindPopup(popup_c0b8f8941101ea5e4767eebba3563139)
+        ;
+
+        
+    
+    
+            geo_json_c6f6a33edd373546089e841c00686194.addTo(feature_group_a1d495c7c360fcde99f016079a90ec11);
+        
+    
+        function geo_json_80e36bf47d1b252f537b5c7aa0bee15d_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#45B7D1", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_80e36bf47d1b252f537b5c7aa0bee15d_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_80e36bf47d1b252f537b5c7aa0bee15d = L.geoJson(null, {
+                onEachFeature: geo_json_80e36bf47d1b252f537b5c7aa0bee15d_onEachFeature,
+            
+                style: geo_json_80e36bf47d1b252f537b5c7aa0bee15d_styler,
+            ...{
+}
+        });
+
+        function geo_json_80e36bf47d1b252f537b5c7aa0bee15d_add (data) {
+            geo_json_80e36bf47d1b252f537b5c7aa0bee15d
+                .addData(data);
+        }
+            geo_json_80e36bf47d1b252f537b5c7aa0bee15d_add({"features": [{"geometry": {"coordinates": [[[103.89838687198181, 1.3233248110183855], [103.91838687198182, 1.3233248110183855], [103.91838687198182, 1.3433248110183855], [103.89838687198181, 1.3433248110183855], [103.89838687198181, 1.3233248110183855]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_80e36bf47d1b252f537b5c7aa0bee15d.bindTooltip(
+                `<div>
+                     <b>Subzone_48</b><br>Planning_Area_10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_872856d21a3cb03a74d88088fa8a294b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c04ca16729669a5b13edf386928975f7 = $(`<div id="html_c04ca16729669a5b13edf386928975f7" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_48<br>             <b>规划区:</b> Planning_Area_10<br>             <b>地区:</b> NORTH REGION         </div>         </div>`)[0];
+                popup_872856d21a3cb03a74d88088fa8a294b.setContent(html_c04ca16729669a5b13edf386928975f7);
+            
+        
+
+        geo_json_80e36bf47d1b252f537b5c7aa0bee15d.bindPopup(popup_872856d21a3cb03a74d88088fa8a294b)
+        ;
+
+        
+    
+    
+            geo_json_80e36bf47d1b252f537b5c7aa0bee15d.addTo(feature_group_a1d495c7c360fcde99f016079a90ec11);
+        
+    
+            feature_group_a1d495c7c360fcde99f016079a90ec11.addTo(map_94ea5c83e557da2595fa50e77b82c9fa);
+        
+    
+            var feature_group_e9084bb6002851e8b20f3d39e8862842 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_77d22972193479e8880a5e799391884e_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#96CEB4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_77d22972193479e8880a5e799391884e_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_77d22972193479e8880a5e799391884e = L.geoJson(null, {
+                onEachFeature: geo_json_77d22972193479e8880a5e799391884e_onEachFeature,
+            
+                style: geo_json_77d22972193479e8880a5e799391884e_styler,
+            ...{
+}
+        });
+
+        function geo_json_77d22972193479e8880a5e799391884e_add (data) {
+            geo_json_77d22972193479e8880a5e799391884e
+                .addData(data);
+        }
+            geo_json_77d22972193479e8880a5e799391884e_add({"features": [{"geometry": {"coordinates": [[[103.61323344486726, 1.4238675593592325], [103.63323344486727, 1.4238675593592325], [103.63323344486727, 1.4438675593592325], [103.61323344486726, 1.4438675593592325], [103.61323344486726, 1.4238675593592325]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_77d22972193479e8880a5e799391884e.bindTooltip(
+                `<div>
+                     <b>Subzone_4</b><br>Planning_Area_1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_0c8d9204b424025eddd6d562d561045d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1751cae3f4005763e9e0917be043ec7a = $(`<div id="html_1751cae3f4005763e9e0917be043ec7a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_4<br>             <b>规划区:</b> Planning_Area_1<br>             <b>地区:</b> NORTH-EAST REGION         </div>         </div>`)[0];
+                popup_0c8d9204b424025eddd6d562d561045d.setContent(html_1751cae3f4005763e9e0917be043ec7a);
+            
+        
+
+        geo_json_77d22972193479e8880a5e799391884e.bindPopup(popup_0c8d9204b424025eddd6d562d561045d)
+        ;
+
+        
+    
+    
+            geo_json_77d22972193479e8880a5e799391884e.addTo(feature_group_e9084bb6002851e8b20f3d39e8862842);
+        
+    
+        function geo_json_2a40d5b7a0541d873444c14bdeed6a84_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#96CEB4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_2a40d5b7a0541d873444c14bdeed6a84_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_2a40d5b7a0541d873444c14bdeed6a84 = L.geoJson(null, {
+                onEachFeature: geo_json_2a40d5b7a0541d873444c14bdeed6a84_onEachFeature,
+            
+                style: geo_json_2a40d5b7a0541d873444c14bdeed6a84_styler,
+            ...{
+}
+        });
+
+        function geo_json_2a40d5b7a0541d873444c14bdeed6a84_add (data) {
+            geo_json_2a40d5b7a0541d873444c14bdeed6a84
+                .addData(data);
+        }
+            geo_json_2a40d5b7a0541d873444c14bdeed6a84_add({"features": [{"geometry": {"coordinates": [[[103.7116968971838, 1.3316842365407042], [103.73169689718381, 1.3316842365407042], [103.73169689718381, 1.3516842365407042], [103.7116968971838, 1.3516842365407042], [103.7116968971838, 1.3316842365407042]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_2a40d5b7a0541d873444c14bdeed6a84.bindTooltip(
+                `<div>
+                     <b>Subzone_9</b><br>Planning_Area_2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_1148aee058362d09ab9c6a511d35da41 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ed2509071cd49cc8391059340640d89f = $(`<div id="html_ed2509071cd49cc8391059340640d89f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_9<br>             <b>规划区:</b> Planning_Area_2<br>             <b>地区:</b> NORTH-EAST REGION         </div>         </div>`)[0];
+                popup_1148aee058362d09ab9c6a511d35da41.setContent(html_ed2509071cd49cc8391059340640d89f);
+            
+        
+
+        geo_json_2a40d5b7a0541d873444c14bdeed6a84.bindPopup(popup_1148aee058362d09ab9c6a511d35da41)
+        ;
+
+        
+    
+    
+            geo_json_2a40d5b7a0541d873444c14bdeed6a84.addTo(feature_group_e9084bb6002851e8b20f3d39e8862842);
+        
+    
+        function geo_json_7ec63567ecabbc5b832ed2553d2de369_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#96CEB4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_7ec63567ecabbc5b832ed2553d2de369_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_7ec63567ecabbc5b832ed2553d2de369 = L.geoJson(null, {
+                onEachFeature: geo_json_7ec63567ecabbc5b832ed2553d2de369_onEachFeature,
+            
+                style: geo_json_7ec63567ecabbc5b832ed2553d2de369_styler,
+            ...{
+}
+        });
+
+        function geo_json_7ec63567ecabbc5b832ed2553d2de369_add (data) {
+            geo_json_7ec63567ecabbc5b832ed2553d2de369
+                .addData(data);
+        }
+            geo_json_7ec63567ecabbc5b832ed2553d2de369_add({"features": [{"geometry": {"coordinates": [[[103.66986951286333, 1.3288432983716751], [103.68986951286334, 1.3288432983716751], [103.68986951286334, 1.3488432983716752], [103.66986951286333, 1.3488432983716752], [103.66986951286333, 1.3288432983716751]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_7ec63567ecabbc5b832ed2553d2de369.bindTooltip(
+                `<div>
+                     <b>Subzone_14</b><br>Planning_Area_3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_d05cc1cb7bf40dbddf06b5377af763f4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d720ea4b6273f69550ab585a3f1889f7 = $(`<div id="html_d720ea4b6273f69550ab585a3f1889f7" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_14<br>             <b>规划区:</b> Planning_Area_3<br>             <b>地区:</b> NORTH-EAST REGION         </div>         </div>`)[0];
+                popup_d05cc1cb7bf40dbddf06b5377af763f4.setContent(html_d720ea4b6273f69550ab585a3f1889f7);
+            
+        
+
+        geo_json_7ec63567ecabbc5b832ed2553d2de369.bindPopup(popup_d05cc1cb7bf40dbddf06b5377af763f4)
+        ;
+
+        
+    
+    
+            geo_json_7ec63567ecabbc5b832ed2553d2de369.addTo(feature_group_e9084bb6002851e8b20f3d39e8862842);
+        
+    
+        function geo_json_44a2ef605d6c98d77ededf2578c12de4_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#96CEB4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_44a2ef605d6c98d77ededf2578c12de4_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_44a2ef605d6c98d77ededf2578c12de4 = L.geoJson(null, {
+                onEachFeature: geo_json_44a2ef605d6c98d77ededf2578c12de4_onEachFeature,
+            
+                style: geo_json_44a2ef605d6c98d77ededf2578c12de4_styler,
+            ...{
+}
+        });
+
+        function geo_json_44a2ef605d6c98d77ededf2578c12de4_add (data) {
+            geo_json_44a2ef605d6c98d77ededf2578c12de4
+                .addData(data);
+        }
+            geo_json_44a2ef605d6c98d77ededf2578c12de4_add({"features": [{"geometry": {"coordinates": [[[103.71184550766934, 1.2163714707817237], [103.73184550766935, 1.2163714707817237], [103.73184550766935, 1.2363714707817237], [103.71184550766934, 1.2363714707817237], [103.71184550766934, 1.2163714707817237]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_44a2ef605d6c98d77ededf2578c12de4.bindTooltip(
+                `<div>
+                     <b>Subzone_19</b><br>Planning_Area_4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_021eebaaccfdefeef0f9526e4de10782 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ff0b49ec9b48c64f6bd6f9b6b1d192ab = $(`<div id="html_ff0b49ec9b48c64f6bd6f9b6b1d192ab" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_19<br>             <b>规划区:</b> Planning_Area_4<br>             <b>地区:</b> NORTH-EAST REGION         </div>         </div>`)[0];
+                popup_021eebaaccfdefeef0f9526e4de10782.setContent(html_ff0b49ec9b48c64f6bd6f9b6b1d192ab);
+            
+        
+
+        geo_json_44a2ef605d6c98d77ededf2578c12de4.bindPopup(popup_021eebaaccfdefeef0f9526e4de10782)
+        ;
+
+        
+    
+    
+            geo_json_44a2ef605d6c98d77ededf2578c12de4.addTo(feature_group_e9084bb6002851e8b20f3d39e8862842);
+        
+    
+        function geo_json_f45d01a66e6ffa000aecc74d123903a9_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#96CEB4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_f45d01a66e6ffa000aecc74d123903a9_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_f45d01a66e6ffa000aecc74d123903a9 = L.geoJson(null, {
+                onEachFeature: geo_json_f45d01a66e6ffa000aecc74d123903a9_onEachFeature,
+            
+                style: geo_json_f45d01a66e6ffa000aecc74d123903a9_styler,
+            ...{
+}
+        });
+
+        function geo_json_f45d01a66e6ffa000aecc74d123903a9_add (data) {
+            geo_json_f45d01a66e6ffa000aecc74d123903a9
+                .addData(data);
+        }
+            geo_json_f45d01a66e6ffa000aecc74d123903a9_add({"features": [{"geometry": {"coordinates": [[[103.71468443043575, 1.3304183657180089], [103.73468443043576, 1.3304183657180089], [103.73468443043576, 1.3504183657180089], [103.71468443043575, 1.3504183657180089], [103.71468443043575, 1.3304183657180089]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_f45d01a66e6ffa000aecc74d123903a9.bindTooltip(
+                `<div>
+                     <b>Subzone_24</b><br>Planning_Area_5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_205061681c8400247f1f604cd83e957e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c4eef86f8a9089aa468a65f009730cf0 = $(`<div id="html_c4eef86f8a9089aa468a65f009730cf0" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_24<br>             <b>规划区:</b> Planning_Area_5<br>             <b>地区:</b> NORTH-EAST REGION         </div>         </div>`)[0];
+                popup_205061681c8400247f1f604cd83e957e.setContent(html_c4eef86f8a9089aa468a65f009730cf0);
+            
+        
+
+        geo_json_f45d01a66e6ffa000aecc74d123903a9.bindPopup(popup_205061681c8400247f1f604cd83e957e)
+        ;
+
+        
+    
+    
+            geo_json_f45d01a66e6ffa000aecc74d123903a9.addTo(feature_group_e9084bb6002851e8b20f3d39e8862842);
+        
+    
+        function geo_json_5a17aabd2664893423d385c47aab6ecb_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#96CEB4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_5a17aabd2664893423d385c47aab6ecb_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_5a17aabd2664893423d385c47aab6ecb = L.geoJson(null, {
+                onEachFeature: geo_json_5a17aabd2664893423d385c47aab6ecb_onEachFeature,
+            
+                style: geo_json_5a17aabd2664893423d385c47aab6ecb_styler,
+            ...{
+}
+        });
+
+        function geo_json_5a17aabd2664893423d385c47aab6ecb_add (data) {
+            geo_json_5a17aabd2664893423d385c47aab6ecb
+                .addData(data);
+        }
+            geo_json_5a17aabd2664893423d385c47aab6ecb_add({"features": [{"geometry": {"coordinates": [[[103.62539700082075, 1.2429153728531692], [103.64539700082076, 1.2429153728531692], [103.64539700082076, 1.2629153728531692], [103.62539700082075, 1.2629153728531692], [103.62539700082075, 1.2429153728531692]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_5a17aabd2664893423d385c47aab6ecb.bindTooltip(
+                `<div>
+                     <b>Subzone_29</b><br>Planning_Area_6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_fc5f79c121f65add6199164e4fe5238f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2a88086266232119d3974ae11eae880c = $(`<div id="html_2a88086266232119d3974ae11eae880c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_29<br>             <b>规划区:</b> Planning_Area_6<br>             <b>地区:</b> NORTH-EAST REGION         </div>         </div>`)[0];
+                popup_fc5f79c121f65add6199164e4fe5238f.setContent(html_2a88086266232119d3974ae11eae880c);
+            
+        
+
+        geo_json_5a17aabd2664893423d385c47aab6ecb.bindPopup(popup_fc5f79c121f65add6199164e4fe5238f)
+        ;
+
+        
+    
+    
+            geo_json_5a17aabd2664893423d385c47aab6ecb.addTo(feature_group_e9084bb6002851e8b20f3d39e8862842);
+        
+    
+        function geo_json_b699cceb9b26989fc850ed9c0dab881b_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#96CEB4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_b699cceb9b26989fc850ed9c0dab881b_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_b699cceb9b26989fc850ed9c0dab881b = L.geoJson(null, {
+                onEachFeature: geo_json_b699cceb9b26989fc850ed9c0dab881b_onEachFeature,
+            
+                style: geo_json_b699cceb9b26989fc850ed9c0dab881b_styler,
+            ...{
+}
+        });
+
+        function geo_json_b699cceb9b26989fc850ed9c0dab881b_add (data) {
+            geo_json_b699cceb9b26989fc850ed9c0dab881b
+                .addData(data);
+        }
+            geo_json_b699cceb9b26989fc850ed9c0dab881b_add({"features": [{"geometry": {"coordinates": [[[103.6463696899899, 1.4065931848035906], [103.6663696899899, 1.4065931848035906], [103.6663696899899, 1.4265931848035907], [103.6463696899899, 1.4265931848035907], [103.6463696899899, 1.4065931848035906]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_b699cceb9b26989fc850ed9c0dab881b.bindTooltip(
+                `<div>
+                     <b>Subzone_34</b><br>Planning_Area_7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_04f1cc52e55a9c92a60cc48360d75864 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_25d6c238144ce7027e971ae66d2d71d8 = $(`<div id="html_25d6c238144ce7027e971ae66d2d71d8" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_34<br>             <b>规划区:</b> Planning_Area_7<br>             <b>地区:</b> NORTH-EAST REGION         </div>         </div>`)[0];
+                popup_04f1cc52e55a9c92a60cc48360d75864.setContent(html_25d6c238144ce7027e971ae66d2d71d8);
+            
+        
+
+        geo_json_b699cceb9b26989fc850ed9c0dab881b.bindPopup(popup_04f1cc52e55a9c92a60cc48360d75864)
+        ;
+
+        
+    
+    
+            geo_json_b699cceb9b26989fc850ed9c0dab881b.addTo(feature_group_e9084bb6002851e8b20f3d39e8862842);
+        
+    
+        function geo_json_45f1299225bdb83904b4001829853751_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#96CEB4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_45f1299225bdb83904b4001829853751_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_45f1299225bdb83904b4001829853751 = L.geoJson(null, {
+                onEachFeature: geo_json_45f1299225bdb83904b4001829853751_onEachFeature,
+            
+                style: geo_json_45f1299225bdb83904b4001829853751_styler,
+            ...{
+}
+        });
+
+        function geo_json_45f1299225bdb83904b4001829853751_add (data) {
+            geo_json_45f1299225bdb83904b4001829853751
+                .addData(data);
+        }
+            geo_json_45f1299225bdb83904b4001829853751_add({"features": [{"geometry": {"coordinates": [[[103.89850813867437, 1.2099920559682042], [103.91850813867438, 1.2099920559682042], [103.91850813867438, 1.2299920559682043], [103.89850813867437, 1.2299920559682043], [103.89850813867437, 1.2099920559682042]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_45f1299225bdb83904b4001829853751.bindTooltip(
+                `<div>
+                     <b>Subzone_39</b><br>Planning_Area_8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_17f1dc4f7a4bc04e5e1298809fff7288 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8f01814543eb1b83f69d92c31fc8710b = $(`<div id="html_8f01814543eb1b83f69d92c31fc8710b" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_39<br>             <b>规划区:</b> Planning_Area_8<br>             <b>地区:</b> NORTH-EAST REGION         </div>         </div>`)[0];
+                popup_17f1dc4f7a4bc04e5e1298809fff7288.setContent(html_8f01814543eb1b83f69d92c31fc8710b);
+            
+        
+
+        geo_json_45f1299225bdb83904b4001829853751.bindPopup(popup_17f1dc4f7a4bc04e5e1298809fff7288)
+        ;
+
+        
+    
+    
+            geo_json_45f1299225bdb83904b4001829853751.addTo(feature_group_e9084bb6002851e8b20f3d39e8862842);
+        
+    
+        function geo_json_0d5818e74e6a3ad9da2161038aa621d8_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#96CEB4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_0d5818e74e6a3ad9da2161038aa621d8_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_0d5818e74e6a3ad9da2161038aa621d8 = L.geoJson(null, {
+                onEachFeature: geo_json_0d5818e74e6a3ad9da2161038aa621d8_onEachFeature,
+            
+                style: geo_json_0d5818e74e6a3ad9da2161038aa621d8_styler,
+            ...{
+}
+        });
+
+        function geo_json_0d5818e74e6a3ad9da2161038aa621d8_add (data) {
+            geo_json_0d5818e74e6a3ad9da2161038aa621d8
+                .addData(data);
+        }
+            geo_json_0d5818e74e6a3ad9da2161038aa621d8_add({"features": [{"geometry": {"coordinates": [[[103.88184247133522, 1.3621405172659076], [103.90184247133523, 1.3621405172659076], [103.90184247133523, 1.3821405172659076], [103.88184247133522, 1.3821405172659076], [103.88184247133522, 1.3621405172659076]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_0d5818e74e6a3ad9da2161038aa621d8.bindTooltip(
+                `<div>
+                     <b>Subzone_44</b><br>Planning_Area_9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_8309898745d8927dd99bc8a7b6e943a6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b4446910554bb3b99d462cc03c273096 = $(`<div id="html_b4446910554bb3b99d462cc03c273096" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_44<br>             <b>规划区:</b> Planning_Area_9<br>             <b>地区:</b> NORTH-EAST REGION         </div>         </div>`)[0];
+                popup_8309898745d8927dd99bc8a7b6e943a6.setContent(html_b4446910554bb3b99d462cc03c273096);
+            
+        
+
+        geo_json_0d5818e74e6a3ad9da2161038aa621d8.bindPopup(popup_8309898745d8927dd99bc8a7b6e943a6)
+        ;
+
+        
+    
+    
+            geo_json_0d5818e74e6a3ad9da2161038aa621d8.addTo(feature_group_e9084bb6002851e8b20f3d39e8862842);
+        
+    
+        function geo_json_1133de328eeaa63d0d5cfeb5bfa5c3ee_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#96CEB4", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_1133de328eeaa63d0d5cfeb5bfa5c3ee_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_1133de328eeaa63d0d5cfeb5bfa5c3ee = L.geoJson(null, {
+                onEachFeature: geo_json_1133de328eeaa63d0d5cfeb5bfa5c3ee_onEachFeature,
+            
+                style: geo_json_1133de328eeaa63d0d5cfeb5bfa5c3ee_styler,
+            ...{
+}
+        });
+
+        function geo_json_1133de328eeaa63d0d5cfeb5bfa5c3ee_add (data) {
+            geo_json_1133de328eeaa63d0d5cfeb5bfa5c3ee
+                .addData(data);
+        }
+            geo_json_1133de328eeaa63d0d5cfeb5bfa5c3ee_add({"features": [{"geometry": {"coordinates": [[[103.79909313175278, 1.3054360749568084], [103.8190931317528, 1.3054360749568084], [103.8190931317528, 1.3254360749568084], [103.79909313175278, 1.3254360749568084], [103.79909313175278, 1.3054360749568084]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_1133de328eeaa63d0d5cfeb5bfa5c3ee.bindTooltip(
+                `<div>
+                     <b>Subzone_49</b><br>Planning_Area_10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_f6aa0d133bd1f75b033efdecef4230e5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5e2a07bc419b100baf523d4068be1d44 = $(`<div id="html_5e2a07bc419b100baf523d4068be1d44" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_49<br>             <b>规划区:</b> Planning_Area_10<br>             <b>地区:</b> NORTH-EAST REGION         </div>         </div>`)[0];
+                popup_f6aa0d133bd1f75b033efdecef4230e5.setContent(html_5e2a07bc419b100baf523d4068be1d44);
+            
+        
+
+        geo_json_1133de328eeaa63d0d5cfeb5bfa5c3ee.bindPopup(popup_f6aa0d133bd1f75b033efdecef4230e5)
+        ;
+
+        
+    
+    
+            geo_json_1133de328eeaa63d0d5cfeb5bfa5c3ee.addTo(feature_group_e9084bb6002851e8b20f3d39e8862842);
+        
+    
+            feature_group_e9084bb6002851e8b20f3d39e8862842.addTo(map_94ea5c83e557da2595fa50e77b82c9fa);
+        
+    
+            var feature_group_a345111b027ae57ca0b917c8618e2d69 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_be3d09b3ead71a5791dbc29bbce75c13_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FECA57", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_be3d09b3ead71a5791dbc29bbce75c13_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_be3d09b3ead71a5791dbc29bbce75c13 = L.geoJson(null, {
+                onEachFeature: geo_json_be3d09b3ead71a5791dbc29bbce75c13_onEachFeature,
+            
+                style: geo_json_be3d09b3ead71a5791dbc29bbce75c13_styler,
+            ...{
+}
+        });
+
+        function geo_json_be3d09b3ead71a5791dbc29bbce75c13_add (data) {
+            geo_json_be3d09b3ead71a5791dbc29bbce75c13
+                .addData(data);
+        }
+            geo_json_be3d09b3ead71a5791dbc29bbce75c13_add({"features": [{"geometry": {"coordinates": [[[103.83044600469728, 1.3811795960049322], [103.85044600469729, 1.3811795960049322], [103.85044600469729, 1.4011795960049322], [103.83044600469728, 1.4011795960049322], [103.83044600469728, 1.3811795960049322]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_be3d09b3ead71a5791dbc29bbce75c13.bindTooltip(
+                `<div>
+                     <b>Subzone_5</b><br>Planning_Area_1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_6b380d47b38d88975e17565ecf1d47dc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6eb86a8983da6715ae55d701b5a00040 = $(`<div id="html_6eb86a8983da6715ae55d701b5a00040" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_5<br>             <b>规划区:</b> Planning_Area_1<br>             <b>地区:</b> WEST REGION         </div>         </div>`)[0];
+                popup_6b380d47b38d88975e17565ecf1d47dc.setContent(html_6eb86a8983da6715ae55d701b5a00040);
+            
+        
+
+        geo_json_be3d09b3ead71a5791dbc29bbce75c13.bindPopup(popup_6b380d47b38d88975e17565ecf1d47dc)
+        ;
+
+        
+    
+    
+            geo_json_be3d09b3ead71a5791dbc29bbce75c13.addTo(feature_group_a345111b027ae57ca0b917c8618e2d69);
+        
+    
+        function geo_json_01d5fbaf5ea9b12cf18bc4b27926ff73_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FECA57", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_01d5fbaf5ea9b12cf18bc4b27926ff73_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_01d5fbaf5ea9b12cf18bc4b27926ff73 = L.geoJson(null, {
+                onEachFeature: geo_json_01d5fbaf5ea9b12cf18bc4b27926ff73_onEachFeature,
+            
+                style: geo_json_01d5fbaf5ea9b12cf18bc4b27926ff73_styler,
+            ...{
+}
+        });
+
+        function geo_json_01d5fbaf5ea9b12cf18bc4b27926ff73_add (data) {
+            geo_json_01d5fbaf5ea9b12cf18bc4b27926ff73
+                .addData(data);
+        }
+            geo_json_01d5fbaf5ea9b12cf18bc4b27926ff73_add({"features": [{"geometry": {"coordinates": [[[103.76277800745684, 1.2686318678534712], [103.78277800745686, 1.2686318678534712], [103.78277800745686, 1.2886318678534712], [103.76277800745684, 1.2886318678534712], [103.76277800745684, 1.2686318678534712]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_01d5fbaf5ea9b12cf18bc4b27926ff73.bindTooltip(
+                `<div>
+                     <b>Subzone_10</b><br>Planning_Area_2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_00e37a15a72c4fa42db0a171a225ae4a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_14d24caf16fd51573992b2e5349c722b = $(`<div id="html_14d24caf16fd51573992b2e5349c722b" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_10<br>             <b>规划区:</b> Planning_Area_2<br>             <b>地区:</b> WEST REGION         </div>         </div>`)[0];
+                popup_00e37a15a72c4fa42db0a171a225ae4a.setContent(html_14d24caf16fd51573992b2e5349c722b);
+            
+        
+
+        geo_json_01d5fbaf5ea9b12cf18bc4b27926ff73.bindPopup(popup_00e37a15a72c4fa42db0a171a225ae4a)
+        ;
+
+        
+    
+    
+            geo_json_01d5fbaf5ea9b12cf18bc4b27926ff73.addTo(feature_group_a345111b027ae57ca0b917c8618e2d69);
+        
+    
+        function geo_json_dc6e16081503a107a12d2a1c072b7f7f_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FECA57", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_dc6e16081503a107a12d2a1c072b7f7f_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_dc6e16081503a107a12d2a1c072b7f7f = L.geoJson(null, {
+                onEachFeature: geo_json_dc6e16081503a107a12d2a1c072b7f7f_onEachFeature,
+            
+                style: geo_json_dc6e16081503a107a12d2a1c072b7f7f_styler,
+            ...{
+}
+        });
+
+        function geo_json_dc6e16081503a107a12d2a1c072b7f7f_add (data) {
+            geo_json_dc6e16081503a107a12d2a1c072b7f7f
+                .addData(data);
+        }
+            geo_json_dc6e16081503a107a12d2a1c072b7f7f_add({"features": [{"geometry": {"coordinates": [[[103.82696582754481, 1.2025416114343994], [103.84696582754482, 1.2025416114343994], [103.84696582754482, 1.2225416114343994], [103.82696582754481, 1.2225416114343994], [103.82696582754481, 1.2025416114343994]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_dc6e16081503a107a12d2a1c072b7f7f.bindTooltip(
+                `<div>
+                     <b>Subzone_15</b><br>Planning_Area_3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_9b0a262e19f89b87680e98eaaa09ecc3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_aa696ea162ea9aee9e68d2e5a28e7cd9 = $(`<div id="html_aa696ea162ea9aee9e68d2e5a28e7cd9" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_15<br>             <b>规划区:</b> Planning_Area_3<br>             <b>地区:</b> WEST REGION         </div>         </div>`)[0];
+                popup_9b0a262e19f89b87680e98eaaa09ecc3.setContent(html_aa696ea162ea9aee9e68d2e5a28e7cd9);
+            
+        
+
+        geo_json_dc6e16081503a107a12d2a1c072b7f7f.bindPopup(popup_9b0a262e19f89b87680e98eaaa09ecc3)
+        ;
+
+        
+    
+    
+            geo_json_dc6e16081503a107a12d2a1c072b7f7f.addTo(feature_group_a345111b027ae57ca0b917c8618e2d69);
+        
+    
+        function geo_json_4065c88e3bc2c7c19b7f442075b83c34_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FECA57", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_4065c88e3bc2c7c19b7f442075b83c34_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_4065c88e3bc2c7c19b7f442075b83c34 = L.geoJson(null, {
+                onEachFeature: geo_json_4065c88e3bc2c7c19b7f442075b83c34_onEachFeature,
+            
+                style: geo_json_4065c88e3bc2c7c19b7f442075b83c34_styler,
+            ...{
+}
+        });
+
+        function geo_json_4065c88e3bc2c7c19b7f442075b83c34_add (data) {
+            geo_json_4065c88e3bc2c7c19b7f442075b83c34
+                .addData(data);
+        }
+            geo_json_4065c88e3bc2c7c19b7f442075b83c34_add({"features": [{"geometry": {"coordinates": [[[103.86369321060485, 1.3088411733096923], [103.88369321060486, 1.3088411733096923], [103.88369321060486, 1.3288411733096923], [103.86369321060485, 1.3288411733096923], [103.86369321060485, 1.3088411733096923]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_4065c88e3bc2c7c19b7f442075b83c34.bindTooltip(
+                `<div>
+                     <b>Subzone_20</b><br>Planning_Area_4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_d811f0dfcc256e56023487ef2344e8e9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b6c13d73179a5f5564dbefd3ceff4c2c = $(`<div id="html_b6c13d73179a5f5564dbefd3ceff4c2c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_20<br>             <b>规划区:</b> Planning_Area_4<br>             <b>地区:</b> WEST REGION         </div>         </div>`)[0];
+                popup_d811f0dfcc256e56023487ef2344e8e9.setContent(html_b6c13d73179a5f5564dbefd3ceff4c2c);
+            
+        
+
+        geo_json_4065c88e3bc2c7c19b7f442075b83c34.bindPopup(popup_d811f0dfcc256e56023487ef2344e8e9)
+        ;
+
+        
+    
+    
+            geo_json_4065c88e3bc2c7c19b7f442075b83c34.addTo(feature_group_a345111b027ae57ca0b917c8618e2d69);
+        
+    
+        function geo_json_d14a1023139906df79c7677178b758ca_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FECA57", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_d14a1023139906df79c7677178b758ca_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_d14a1023139906df79c7677178b758ca = L.geoJson(null, {
+                onEachFeature: geo_json_d14a1023139906df79c7677178b758ca_onEachFeature,
+            
+                style: geo_json_d14a1023139906df79c7677178b758ca_styler,
+            ...{
+}
+        });
+
+        function geo_json_d14a1023139906df79c7677178b758ca_add (data) {
+            geo_json_d14a1023139906df79c7677178b758ca
+                .addData(data);
+        }
+            geo_json_d14a1023139906df79c7677178b758ca_add({"features": [{"geometry": {"coordinates": [[[103.8086841117373, 1.2399107029918923], [103.82868411173732, 1.2399107029918923], [103.82868411173732, 1.2599107029918923], [103.8086841117373, 1.2599107029918923], [103.8086841117373, 1.2399107029918923]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_d14a1023139906df79c7677178b758ca.bindTooltip(
+                `<div>
+                     <b>Subzone_25</b><br>Planning_Area_5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_e5e3f4fe18e48f8cf49465652cdee167 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bd3d68383f019993dba76c034cbc679c = $(`<div id="html_bd3d68383f019993dba76c034cbc679c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_25<br>             <b>规划区:</b> Planning_Area_5<br>             <b>地区:</b> WEST REGION         </div>         </div>`)[0];
+                popup_e5e3f4fe18e48f8cf49465652cdee167.setContent(html_bd3d68383f019993dba76c034cbc679c);
+            
+        
+
+        geo_json_d14a1023139906df79c7677178b758ca.bindPopup(popup_e5e3f4fe18e48f8cf49465652cdee167)
+        ;
+
+        
+    
+    
+            geo_json_d14a1023139906df79c7677178b758ca.addTo(feature_group_a345111b027ae57ca0b917c8618e2d69);
+        
+    
+        function geo_json_f3328b0059c50d5b75f6afbc69fd5370_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FECA57", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_f3328b0059c50d5b75f6afbc69fd5370_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_f3328b0059c50d5b75f6afbc69fd5370 = L.geoJson(null, {
+                onEachFeature: geo_json_f3328b0059c50d5b75f6afbc69fd5370_onEachFeature,
+            
+                style: geo_json_f3328b0059c50d5b75f6afbc69fd5370_styler,
+            ...{
+}
+        });
+
+        function geo_json_f3328b0059c50d5b75f6afbc69fd5370_add (data) {
+            geo_json_f3328b0059c50d5b75f6afbc69fd5370
+                .addData(data);
+        }
+            geo_json_f3328b0059c50d5b75f6afbc69fd5370_add({"features": [{"geometry": {"coordinates": [[[103.6080909155642, 1.2778391893060814], [103.62809091556421, 1.2778391893060814], [103.62809091556421, 1.2978391893060814], [103.6080909155642, 1.2978391893060814], [103.6080909155642, 1.2778391893060814]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_f3328b0059c50d5b75f6afbc69fd5370.bindTooltip(
+                `<div>
+                     <b>Subzone_30</b><br>Planning_Area_6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_62a88a1cbd9f0faf23f09cc6c09b22fa = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3d0d81a1a01ec442abd5497b03ffdb73 = $(`<div id="html_3d0d81a1a01ec442abd5497b03ffdb73" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_30<br>             <b>规划区:</b> Planning_Area_6<br>             <b>地区:</b> WEST REGION         </div>         </div>`)[0];
+                popup_62a88a1cbd9f0faf23f09cc6c09b22fa.setContent(html_3d0d81a1a01ec442abd5497b03ffdb73);
+            
+        
+
+        geo_json_f3328b0059c50d5b75f6afbc69fd5370.bindPopup(popup_62a88a1cbd9f0faf23f09cc6c09b22fa)
+        ;
+
+        
+    
+    
+            geo_json_f3328b0059c50d5b75f6afbc69fd5370.addTo(feature_group_a345111b027ae57ca0b917c8618e2d69);
+        
+    
+        function geo_json_456b940b28c7b6bcc771ac6e300ea7f6_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FECA57", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_456b940b28c7b6bcc771ac6e300ea7f6_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_456b940b28c7b6bcc771ac6e300ea7f6 = L.geoJson(null, {
+                onEachFeature: geo_json_456b940b28c7b6bcc771ac6e300ea7f6_onEachFeature,
+            
+                style: geo_json_456b940b28c7b6bcc771ac6e300ea7f6_styler,
+            ...{
+}
+        });
+
+        function geo_json_456b940b28c7b6bcc771ac6e300ea7f6_add (data) {
+            geo_json_456b940b28c7b6bcc771ac6e300ea7f6
+                .addData(data);
+        }
+            geo_json_456b940b28c7b6bcc771ac6e300ea7f6_add({"features": [{"geometry": {"coordinates": [[[103.6198202574719, 1.4564594728821396], [103.63982025747191, 1.4564594728821396], [103.63982025747191, 1.4764594728821396], [103.6198202574719, 1.4764594728821396], [103.6198202574719, 1.4564594728821396]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_456b940b28c7b6bcc771ac6e300ea7f6.bindTooltip(
+                `<div>
+                     <b>Subzone_35</b><br>Planning_Area_7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_f2453f7afb0879fdba8075e1bec29f41 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ee17dfa08fd8ee069cf0d42e8a97bec0 = $(`<div id="html_ee17dfa08fd8ee069cf0d42e8a97bec0" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_35<br>             <b>规划区:</b> Planning_Area_7<br>             <b>地区:</b> WEST REGION         </div>         </div>`)[0];
+                popup_f2453f7afb0879fdba8075e1bec29f41.setContent(html_ee17dfa08fd8ee069cf0d42e8a97bec0);
+            
+        
+
+        geo_json_456b940b28c7b6bcc771ac6e300ea7f6.bindPopup(popup_f2453f7afb0879fdba8075e1bec29f41)
+        ;
+
+        
+    
+    
+            geo_json_456b940b28c7b6bcc771ac6e300ea7f6.addTo(feature_group_a345111b027ae57ca0b917c8618e2d69);
+        
+    
+        function geo_json_88de8192391e940312c18f5a6c49d076_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FECA57", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_88de8192391e940312c18f5a6c49d076_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_88de8192391e940312c18f5a6c49d076 = L.geoJson(null, {
+                onEachFeature: geo_json_88de8192391e940312c18f5a6c49d076_onEachFeature,
+            
+                style: geo_json_88de8192391e940312c18f5a6c49d076_styler,
+            ...{
+}
+        });
+
+        function geo_json_88de8192391e940312c18f5a6c49d076_add (data) {
+            geo_json_88de8192391e940312c18f5a6c49d076
+                .addData(data);
+        }
+            geo_json_88de8192391e940312c18f5a6c49d076_add({"features": [{"geometry": {"coordinates": [[[103.7333862914177, 1.221284646071785], [103.75338629141771, 1.221284646071785], [103.75338629141771, 1.241284646071785], [103.7333862914177, 1.241284646071785], [103.7333862914177, 1.221284646071785]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_88de8192391e940312c18f5a6c49d076.bindTooltip(
+                `<div>
+                     <b>Subzone_40</b><br>Planning_Area_8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_7b1e8048a2a6586ff4209608eb2461b0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4c742a47ea6bc5172e7108c53148dacb = $(`<div id="html_4c742a47ea6bc5172e7108c53148dacb" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_40<br>             <b>规划区:</b> Planning_Area_8<br>             <b>地区:</b> WEST REGION         </div>         </div>`)[0];
+                popup_7b1e8048a2a6586ff4209608eb2461b0.setContent(html_4c742a47ea6bc5172e7108c53148dacb);
+            
+        
+
+        geo_json_88de8192391e940312c18f5a6c49d076.bindPopup(popup_7b1e8048a2a6586ff4209608eb2461b0)
+        ;
+
+        
+    
+    
+            geo_json_88de8192391e940312c18f5a6c49d076.addTo(feature_group_a345111b027ae57ca0b917c8618e2d69);
+        
+    
+        function geo_json_0d9f0d0cd3a4200ac6fd54a079079f59_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FECA57", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_0d9f0d0cd3a4200ac6fd54a079079f59_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_0d9f0d0cd3a4200ac6fd54a079079f59 = L.geoJson(null, {
+                onEachFeature: geo_json_0d9f0d0cd3a4200ac6fd54a079079f59_onEachFeature,
+            
+                style: geo_json_0d9f0d0cd3a4200ac6fd54a079079f59_styler,
+            ...{
+}
+        });
+
+        function geo_json_0d9f0d0cd3a4200ac6fd54a079079f59_add (data) {
+            geo_json_0d9f0d0cd3a4200ac6fd54a079079f59
+                .addData(data);
+        }
+            geo_json_0d9f0d0cd3a4200ac6fd54a079079f59_add({"features": [{"geometry": {"coordinates": [[[103.94488509703052, 1.3174980297937262], [103.96488509703053, 1.3174980297937262], [103.96488509703053, 1.3374980297937262], [103.94488509703052, 1.3374980297937262], [103.94488509703052, 1.3174980297937262]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_0d9f0d0cd3a4200ac6fd54a079079f59.bindTooltip(
+                `<div>
+                     <b>Subzone_45</b><br>Planning_Area_9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_75cb9e2def878f8caba6ca4459ad792b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_905f2a45e5ce4db8bf6ab9cc3e88f60f = $(`<div id="html_905f2a45e5ce4db8bf6ab9cc3e88f60f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_45<br>             <b>规划区:</b> Planning_Area_9<br>             <b>地区:</b> WEST REGION         </div>         </div>`)[0];
+                popup_75cb9e2def878f8caba6ca4459ad792b.setContent(html_905f2a45e5ce4db8bf6ab9cc3e88f60f);
+            
+        
+
+        geo_json_0d9f0d0cd3a4200ac6fd54a079079f59.bindPopup(popup_75cb9e2def878f8caba6ca4459ad792b)
+        ;
+
+        
+    
+    
+            geo_json_0d9f0d0cd3a4200ac6fd54a079079f59.addTo(feature_group_a345111b027ae57ca0b917c8618e2d69);
+        
+    
+        function geo_json_9cda18417408f91bc523ee8f2f5ea36f_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#FECA57", "fillOpacity": 0.7, "opacity": 0.8, "weight": 0.5};
+            }
+        }
+
+        function geo_json_9cda18417408f91bc523ee8f2f5ea36f_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_9cda18417408f91bc523ee8f2f5ea36f = L.geoJson(null, {
+                onEachFeature: geo_json_9cda18417408f91bc523ee8f2f5ea36f_onEachFeature,
+            
+                style: geo_json_9cda18417408f91bc523ee8f2f5ea36f_styler,
+            ...{
+}
+        });
+
+        function geo_json_9cda18417408f91bc523ee8f2f5ea36f_add (data) {
+            geo_json_9cda18417408f91bc523ee8f2f5ea36f
+                .addData(data);
+        }
+            geo_json_9cda18417408f91bc523ee8f2f5ea36f_add({"features": [{"geometry": {"coordinates": [[[103.60016765069763, 1.2191306852881922], [103.62016765069764, 1.2191306852881922], [103.62016765069764, 1.2391306852881923], [103.60016765069763, 1.2391306852881923], [103.60016765069763, 1.2191306852881922]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_9cda18417408f91bc523ee8f2f5ea36f.bindTooltip(
+                `<div>
+                     <b>Subzone_50</b><br>Planning_Area_10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_fd78e9865333249824990569853b4eee = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a3ad124409580c7643bd0b53d8cd0723 = $(`<div id="html_a3ad124409580c7643bd0b53d8cd0723" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; font-size: 12px; width: 200px;">             <b>子区域:</b> Subzone_50<br>             <b>规划区:</b> Planning_Area_10<br>             <b>地区:</b> WEST REGION         </div>         </div>`)[0];
+                popup_fd78e9865333249824990569853b4eee.setContent(html_a3ad124409580c7643bd0b53d8cd0723);
+            
+        
+
+        geo_json_9cda18417408f91bc523ee8f2f5ea36f.bindPopup(popup_fd78e9865333249824990569853b4eee)
+        ;
+
+        
+    
+    
+            geo_json_9cda18417408f91bc523ee8f2f5ea36f.addTo(feature_group_a345111b027ae57ca0b917c8618e2d69);
+        
+    
+            feature_group_a345111b027ae57ca0b917c8618e2d69.addTo(map_94ea5c83e557da2595fa50e77b82c9fa);
+        
+    
+            var layer_control_5f307f6682ffa32ff106474a9473c80c_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_0834dc02ac1393d8d9a8faac7d3e6078,
+                },
+                overlays :  {
+                    "CENTRAL REGION" : feature_group_3709c4d6853176ddadd8ff554541354d,
+                    "EAST REGION" : feature_group_89a23d987a5fb0f872556603773232c5,
+                    "NORTH REGION" : feature_group_a1d495c7c360fcde99f016079a90ec11,
+                    "NORTH-EAST REGION" : feature_group_e9084bb6002851e8b20f3d39e8862842,
+                    "WEST REGION" : feature_group_a345111b027ae57ca0b917c8618e2d69,
+                },
+            };
+            let layer_control_5f307f6682ffa32ff106474a9473c80c = L.control.layers(
+                layer_control_5f307f6682ffa32ff106474a9473c80c_layers.base_layers,
+                layer_control_5f307f6682ffa32ff106474a9473c80c_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_94ea5c83e557da2595fa50e77b82c9fa);
+
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_94ea5c83e557da2595fa50e77b82c9fa);
+        
+    
+            var measure_control_1a2b6b18d4b34d3760fd4888d1a75fca = new L.Control.Measure(
+                {
+  "position": "topright",
+  "primaryLengthUnit": "meters",
+  "secondaryLengthUnit": "miles",
+  "primaryAreaUnit": "sqmeters",
+  "secondaryAreaUnit": "acres",
+});
+            map_94ea5c83e557da2595fa50e77b82c9fa.addControl(measure_control_1a2b6b18d4b34d3760fd4888d1a75fca);
+
+            // Workaround for using this plugin with Leaflet>=1.8.0
+            // https://github.com/ljagis/leaflet-measure/issues/171
+            L.Control.Measure.include({
+                _setCaptureMarkerIcon: function () {
+                    // disable autopan
+                    this._captureMarker.options.autoPanOnFocus = false;
+                    // default function
+                    this._captureMarker.setIcon(
+                        L.divIcon({
+                            iconSize: this._map.getSize().multiplyBy(2)
+                        })
+                    );
+                },
+            });
+
+        
+</script>
+</html>

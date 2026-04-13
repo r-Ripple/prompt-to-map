@@ -1,0 +1,69 @@
+=== INPUT ===
+我有一份区域边界 GeoJSON 和一份点数据 GeoJSON，请制作一张交互式叠加地图：底层显示面数据的边界，上层将点叠加其上，点击点时弹出属性信息，并添加图层控制、图例和标题。
+
+=== OUTPUT ===
+```python
+from pathlib import Path
+import geopandas as gpd
+import folium
+
+Path("outputs").mkdir(exist_ok=True)
+
+# 读取面数据
+poly_gdf = gpd.read_file("{POLYGON_FILE_PATH}")
+if poly_gdf.crs is None or poly_gdf.crs.to_epsg() != 4326:
+    poly_gdf = poly_gdf.to_crs(epsg=4326)
+
+# 读取点数据
+point_gdf = gpd.read_file("{POINT_FILE_PATH}")
+if point_gdf.crs is None or point_gdf.crs.to_epsg() != 4326:
+    point_gdf = point_gdf.to_crs(epsg=4326)
+
+center = [poly_gdf.geometry.centroid.y.mean(), poly_gdf.geometry.centroid.x.mean()]
+m = folium.Map(location=center, zoom_start=11)
+
+# 底层：面边界图层
+poly_layer = folium.FeatureGroup(name="面数据边界")
+folium.GeoJson(
+    poly_gdf,
+    style_function=lambda x: {
+        "fillColor": "#a8d8ea",
+        "color": "#2c7bb6",
+        "weight": 1.5,
+        "fillOpacity": 0.4,
+    },
+    tooltip=folium.GeoJsonTooltip(
+        fields=["{GEO_ID_COLUMN}"],
+        aliases=["区域"],
+    ),
+).add_to(poly_layer)
+poly_layer.add_to(m)
+
+# 上层：点数据图层（叠加在面之上）
+point_layer = folium.FeatureGroup(name="点数据")
+for _, row in point_gdf.iterrows():
+    folium.CircleMarker(
+        location=[row.geometry.y, row.geometry.x],
+        radius=5,
+        color="#d7191c",
+        fill=True,
+        fill_color="#d7191c",
+        fill_opacity=0.8,
+        popup=folium.Popup(
+            f"{row['{GEO_ID_COLUMN}']}<br>{VALUE_COLUMN}: {row['{VALUE_COLUMN}']}",
+            max_width=200,
+        ),
+    ).add_to(point_layer)
+point_layer.add_to(m)
+
+folium.LayerControl().add_to(m)
+
+title_html = (
+    '<h3 style="position:fixed;top:10px;left:50%;transform:translateX(-50%);'
+    'z-index:1000;background:white;padding:6px 12px;border-radius:4px;">'
+    '面数据 + 点数据叠加地图</h3>'
+)
+m.get_root().html.add_child(folium.Element(title_html))
+
+m.save("outputs/map.html")
+```

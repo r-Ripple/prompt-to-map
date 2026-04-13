@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(conda run -n prompt_to_map python -c ':*)",
+      "Bash(python -c ':*)",
+      "Bash(python -c \"import json; d=json.load\\(open\\('data/raw/dataset_2/MasterPlan2019SubzoneBoundaryNoSeaGEOJSON.geojson', encoding='utf-8'\\)\\); feat=d['features'][0]; print\\('Props:', list\\(feat['properties'].keys\\(\\)\\)\\); print\\('Sample:', {k:v for k,v in list\\(feat['properties'].items\\(\\)\\)[:6]}\\); print\\('Geom type:', feat['geometry']['type']\\); print\\('Total features:', len\\(d['features']\\)\\)\")"
+    ]
+  }
+}

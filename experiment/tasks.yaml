@@ -1,0 +1,74 @@
+tasks:
+  - task_id: "task_01"
+    dataset: "dataset_1"
+    file: "202602-citibike-tripdata_2.csv"
+    user_prompt: >
+      数据集包含纽约 Citi Bike 的骑行记录，每行是一次骑行，
+      含起点经纬度（start_lat、start_lng）和用户类型（member_casual）字段。
+      请制作一张交互式散点图，在地图上显示所有骑行的起点位置，
+      会员（member）用蓝色圆点表示，普通用户（casual）用橙色圆点表示，
+      鼠标悬停时显示站点名称（start_station_name），并添加图例和标题。
+    map_type: "point_map"
+    modes: ["structured", "bare"]
+
+  - task_id: "task_02"
+    dataset: "dataset_1"
+    file: "202602-citibike-tripdata_2.csv"
+    user_prompt: >
+      数据集包含纽约 Citi Bike 的骑行记录，每行是一次骑行，
+      含起点经纬度（start_lat、start_lng）字段。
+      请制作一张交互式热力图，展示骑行起点的密度分布，
+      颜色越深表示该区域出发骑行次数越多，并添加标题。
+    map_type: "heatmap"
+    modes: ["structured", "bare"]
+
+  - task_id: "task_03"
+    dataset: "dataset_1"
+    file: "202602-citibike-tripdata_2.csv"
+    user_prompt: >
+      数据集包含纽约 Citi Bike 的骑行记录，含起点经纬度（start_lat、start_lng）、
+      终点经纬度（end_lat、end_lng）、起点站名（start_station_name）和
+      终点站名（end_station_name）字段。
+      请制作一张交互式点图，同时显示起点（蓝色）和终点（红色）位置，
+      点击每个点时弹出站点名称，并添加图例和标题。
+    map_type: "point_map"
+    modes: ["structured", "bare"]
+
+  - task_id: "task_04"
+    dataset: "dataset_2"
+    file: "MasterPlan2019SubzoneBoundaryNoSeaGEOJSON.geojson"
+    user_prompt: >
+      数据集是新加坡2019年总体规划的子区域边界，几何类型为多边形（Polygon），
+      含子区域名称（SUBZONE_N）和子区域面积（SHAPE.AREA）字段，共332个子区域。
+      请制作一张交互式分级填色地图，按子区域面积（SHAPE.AREA）着色，
+      颜色越深代表面积越大，鼠标悬停时显示子区域名称和面积数值，
+      并添加图例和标题"新加坡子区域面积分布"。
+    map_type: "choropleth"
+    modes: ["structured", "bare"]
+
+  - task_id: "task_05"
+    dataset: "dataset_2"
+    file: "MasterPlan2019SubzoneBoundaryNoSeaGEOJSON.geojson"
+    user_prompt: >
+      数据集是新加坡2019年总体规划的子区域边界，几何类型为多边形（Polygon），
+      含子区域名称（SUBZONE_N）、规划区名称（PLN_AREA_N）和地区名称（REGION_N）字段。
+      新加坡共有5个大地区（REGION_N）：CENTRAL REGION、EAST REGION、NORTH REGION、
+      NORTH-EAST REGION、WEST REGION。
+      请制作一张交互式地图，将属于不同地区（REGION_N）的子区域用不同颜色填充区分，
+      每个地区一种固定颜色，点击子区域时弹出子区域名称和所属规划区名称，
+      并添加图例和标题"新加坡子区域按地区分布"。
+    map_type: "choropleth"
+    modes: ["structured", "bare"]
+
+  - task_id: "task_06"
+    dataset: "dataset_2"
+    file: "MasterPlan2019SubzoneBoundaryNoSeaGEOJSON.geojson"
+    user_prompt: >
+      数据集是新加坡2019年总体规划的子区域边界，几何类型为多边形（Polygon），
+      含子区域名称（SUBZONE_N）、规划区名称（PLN_AREA_N）和子区域周长（SHAPE.LEN）字段。
+      请计算每个多边形子区域的几何中心点，在交互式地图上用散点标注所有子区域的中心位置，
+      散点大小根据子区域周长（SHAPE.LEN）等比例缩放，
+      点击每个点时弹出子区域名称（SUBZONE_N）和所属规划区（PLN_AREA_N），
+      并添加标题"新加坡子区域中心点分布"。
+    map_type: "point_map"
+    modes: ["structured", "bare"]
