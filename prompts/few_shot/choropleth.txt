@@ -1,16 +1,16 @@
-## 示例：分级填色地图（Choropleth）
+## Example: Choropleth Map
 
-### 用户描述
-数据集是城市行政区边界 GeoJSON，含区域名称（district_name）和人口密度（pop_density）字段，共20个区。
-请制作一张交互式分级填色地图，按人口密度（pop_density）着色，颜色越深代表密度越高，
-鼠标悬停时显示区域名称和密度数值，并添加图例和标题"城市人口密度分布"。
+### User Description
+The dataset is a GeoJSON of city administrative district boundaries with fields for district name (district_name) and population density (pop_density), covering 20 districts.
+Create an interactive choropleth map coloured by population density (pop_density) — darker colours indicate higher density.
+Show district name and density value on mouse hover. Add a legend and a title "City Population Density".
 
-### 数据 Schema（注入）
-- 文件：districts.geojson
-- 几何类型：Polygon
-- 字段：district_name（categorical），pop_density（numeric, min=120.5, max=8430.0），area_km2（numeric）
+### Data Schema (injected)
+- File: districts.geojson
+- Geometry type: Polygon
+- Fields: district_name (categorical), pop_density (numeric, min=120.5, max=8430.0), area_km2 (numeric)
 
-### 期望输出代码
+### Expected Output Code
 ```python
 from pathlib import Path
 import geopandas as gpd
@@ -33,7 +33,7 @@ choropleth = folium.Choropleth(
     fill_color="YlOrRd",
     fill_opacity=0.7,
     line_opacity=0.3,
-    legend_name="人口密度（人/km²）",
+    legend_name="Population Density (persons/km²)",
     name="Choropleth",
 ).add_to(m)
 
@@ -42,7 +42,7 @@ folium.GeoJson(
     style_function=lambda x: {"fillOpacity": 0, "weight": 0},
     tooltip=folium.GeoJsonTooltip(
         fields=["district_name", "pop_density"],
-        aliases=["区域", "人口密度"],
+        aliases=["District", "Pop. Density"],
         localize=True,
     ),
 ).add_to(m)
@@ -52,7 +52,7 @@ folium.LayerControl().add_to(m)
 title_html = (
     '<h3 style="position:fixed;top:10px;left:50%;transform:translateX(-50%);'
     'z-index:1000;background:white;padding:6px 12px;border-radius:4px;">'
-    '城市人口密度分布</h3>'
+    'City Population Density</h3>'
 )
 m.get_root().html.add_child(folium.Element(title_html))
 

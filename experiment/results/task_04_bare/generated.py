@@ -1,25 +1,24 @@
-import geopandas as gpd
 import folium
-import os
+import geopandas as gpd
 import numpy as np
+import os
 from folium import plugins
 
-# 确保输出目录存在
+# Create output directory if it doesn't exist
 output_dir = "outputs"
 if not os.path.exists(output_dir):
     os.makedirs(output_dir)
 
-# 读取GeoJSON数据
-data_path = r"D:\NUS\prompt_to_map\data\raw\dataset_2\MasterPlan2019SubzoneBoundaryNoSeaGEOJSON.geojson"
+# Load the GeoJSON data
+data_path = r"D:\prompt_to_map\data\raw\dataset_2\MasterPlan2019SubzoneBoundaryNoSeaGEOJSON.geojson"
 gdf = gpd.read_file(data_path)
 
-# 检查数据
-print(f"数据形状: {gdf.shape}")
-print(f"列名: {gdf.columns.tolist()}")
-print(f"面积字段统计信息:")
-print(gdf['SHAPE.AREA'].describe())
+# Check the data structure
+print(f"Number of subzones: {len(gdf)}")
+print(f"Columns: {gdf.columns.tolist()}")
+print(f"Area range: {gdf['SHAPE.AREA'].min():.2f} - {gdf['SHAPE.AREA'].max():.2f}")
 
-# 创建地图，以新加坡为中心
+# Create a base map centered on Singapore
 singapore_center = [1.3521, 103.8198]
 m = folium.Map(
     location=singapore_center,
@@ -27,48 +26,70 @@ m = folium.Map(
     tiles='OpenStreetMap'
 )
 
-# 计算面积的分位数用于颜色分级
-area_values = gdf['SHAPE.AREA'].values
-area_min = area_values.min()
-area_max = area_values.max()
+# Define color scheme - darker colors for larger areas
+def get_color(area, min_area, max_area):
+    """Return color based on area value"""
+    # Normalize the area value to 0-1 range
+    normalized = (area - min_area) / (max_area - min_area)
+    
+    # Use a blue color scheme where darker blue = larger area
+    if normalized <= 0.2:
+        return '#f7fbff'
+    elif normalized <= 0.4:
+        return '#c6dbef'
+    elif normalized <= 0.6:
+        return '#6baed6'
+    elif normalized <= 0.8:
+        return '#2171b5'
+    else:
+        return '#08306b'
 
-# 添加分级填色图层
+# Get min and max area values for color scaling
+min_area = gdf['SHAPE.AREA'].min()
+max_area = gdf['SHAPE.AREA'].max()
+
+# Add choropleth layer
 folium.Choropleth(
     geo_data=gdf,
-    name='新加坡子区域面积分布',
     data=gdf,
     columns=['SUBZONE_N', 'SHAPE.AREA'],
     key_on='feature.properties.SUBZONE_N',
-    fill_color='YlOrRd',  # 黄-橙-红色谱，颜色越深面积越大
+    fill_color='Blues',
     fill_opacity=0.7,
-    line_opacity=0.2,
-    legend_name='子区域面积 (平方米)',
-    nan_fill_color='lightgray'
+    line_opacity=0.8,
+    line_weight=1,
+    legend_name='Subzone Area (sq units)',
+    highlight=True
 ).add_to(m)
 
-# 添加详细的悬停信息
+# Add interactive features with tooltips
 def style_function(feature):
+    area = feature['properties']['SHAPE.AREA']
     return {
-        'fillOpacity': 0,
-        'color': 'transparent',
-        'weight': 0
+        'fillColor': get_color(area, min_area, max_area),
+        'color': '#000000',
+        'weight': 1,
+        'fillOpacity': 0.7,
+        'opacity': 0.8
     }
 
 def highlight_function(feature):
     return {
-        'fillOpacity': 0.3,
-        'color': 'black',
-        'weight': 2
+        'fillColor': '#ffff00',
+        'color': '#000000',
+        'weight': 3,
+        'fillOpacity': 0.9,
+        'opacity': 1.0
     }
 
-# 创建带有详细信息的图层
+# Create GeoJson layer with interactive features
 geojson_layer = folium.GeoJson(
     gdf,
     style_function=style_function,
     highlight_function=highlight_function,
     tooltip=folium.features.GeoJsonTooltip(
         fields=['SUBZONE_N', 'SHAPE.AREA'],
-        aliases=['子区域名称:', '面积 (平方米):'],
+        aliases=['Subzone Name:', 'Area:'],
         localize=True,
         sticky=False,
         labels=True,
@@ -78,56 +99,52 @@ geojson_layer = folium.GeoJson(
             border-radius: 3px;
             box-shadow: 3px;
         """,
-        max_width=300
+        max_width=800,
+    ),
+    popup=folium.features.GeoJsonPopup(
+        fields=['SUBZONE_N', 'SHAPE.AREA'],
+        aliases=['Subzone Name:', 'Area:'],
+        localize=True,
+        labels=True,
+        style="font-size: 12px;",
+        max_width=300,
     )
 )
 
 geojson_layer.add_to(m)
 
-# 添加标题
+# Add title
 title_html = '''
-             <h3 align="center" style="font-size:20px; font-family: Arial, sans-serif; 
-             margin-top: 10px; margin-bottom: 10px; background-color: rgba(255,255,255,0.8); 
-             padding: 10px; border-radius: 5px;">
-             <b>新加坡子区域面积分布</b>
-             </h3>
+             <h3 align="center" style="font-size:20px"><b>Singapore Subzone Area Distribution</b></h3>
              '''
 m.get_root().html.add_child(folium.Element(title_html))
 
-# 添加全屏插件
-plugins.Fullscreen().add_to(m)
-
-# 添加图层控制
-folium.LayerControl().add_to(m)
-
-# 添加自定义的统计信息
-stats_html = f'''
+# Create custom legend
+legend_html = f'''
 <div style="position: fixed; 
-     top: 60px; right: 10px; width: 280px; height: 120px; 
-     background-color: rgba(255, 255, 255, 0.9);
-     border:2px solid grey; z-index:9999; font-size:12px;
-     padding: 10px; border-radius: 5px;
-     font-family: Arial, sans-serif;">
-<h4 style="margin-top:0; margin-bottom:10px;">统计信息</h4>
-<p><b>子区域总数:</b> {len(gdf)}</p>
-<p><b>最大面积:</b> {area_max:,.0f} 平方米</p>
-<p><b>最小面积:</b> {area_min:,.0f} 平方米</p>
-<p><b>平均面积:</b> {area_values.mean():,.0f} 平方米</p>
+            bottom: 50px; left: 50px; width: 200px; height: 120px; 
+            background-color: white; border:2px solid grey; z-index:9999; 
+            font-size:14px; padding: 10px">
+<p><b>Subzone Area Legend</b></p>
+<p><i class="fa fa-square" style="color:#08306b"></i> Large (> {max_area*0.8:.0f})</p>
+<p><i class="fa fa-square" style="color:#2171b5"></i> Medium-Large ({max_area*0.6:.0f} - {max_area*0.8:.0f})</p>
+<p><i class="fa fa-square" style="color:#6baed6"></i> Medium ({max_area*0.4:.0f} - {max_area*0.6:.0f})</p>
+<p><i class="fa fa-square" style="color:#c6dbef"></i> Small-Medium ({max_area*0.2:.0f} - {max_area*0.4:.0f})</p>
+<p><i class="fa fa-square" style="color:#f7fbff"></i> Small (< {max_area*0.2:.0f})</p>
 </div>
 '''
-m.get_root().html.add_child(folium.Element(stats_html))
+m.get_root().html.add_child(folium.Element(legend_html))
 
-# 保存地图
+# Add fullscreen button
+plugins.Fullscreen().add_to(m)
+
+# Save the map
 output_path = os.path.join(output_dir, "map.html")
 m.save(output_path)
 
-print(f"交互式地图已保存到: {output_path}")
-print(f"地图包含 {len(gdf)} 个子区域")
-print(f"面积范围: {area_min:,.0f} - {area_max:,.0f} 平方米")
-
-# 显示面积最大和最小的子区域
-largest_subzone = gdf.loc[gdf['SHAPE.AREA'].idxmax()]
-smallest_subzone = gdf.loc[gdf['SHAPE.AREA'].idxmin()]
-
-print(f"\n面积最大的子区域: {largest_subzone['SUBZONE_N']} ({largest_subzone['SHAPE.AREA']:,.0f} 平方米)")
-print(f"面积最小的子区域: {smallest_subzone['SUBZONE_N']} ({smallest_subzone['SHAPE.AREA']:,.0f} 平方米)")
+print(f"Map saved successfully to: {output_path}")
+print(f"Total subzones mapped: {len(gdf)}")
+print(f"Area statistics:")
+print(f"  Minimum area: {min_area:.2f}")
+print(f"  Maximum area: {max_area:.2f}")
+print(f"  Average area: {gdf['SHAPE.AREA'].mean():.2f}")

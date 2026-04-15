@@ -1,113 +1,111 @@
 import geopandas as gpd
 import folium
 import os
+import json
 
-# 确保输出目录存在
-output_dir = "outputs"
-if not os.path.exists(output_dir):
-    os.makedirs(output_dir)
+# Ensure output directory exists
+os.makedirs('outputs', exist_ok=True)
 
-# 读取GeoJSON数据
-file_path = r"D:\NUS\prompt_to_map\data\raw\dataset_2\MasterPlan2019SubzoneBoundaryNoSeaGEOJSON.geojson"
-gdf = gpd.read_file(file_path)
+# Load the GeoJSON data
+data_path = r'D:\prompt_to_map\data\raw\dataset_2\MasterPlan2019SubzoneBoundaryNoSeaGEOJSON.geojson'
+gdf = gpd.read_file(data_path)
 
-# 检查数据
-print(f"数据形状: {gdf.shape}")
-print(f"地区列表: {gdf['REGION_N'].unique()}")
+# Check the data structure
+print("Data shape:", gdf.shape)
+print("Columns:", gdf.columns.tolist())
+print("\nUnique regions:")
+print(gdf['REGION_N'].unique())
 
-# 定义每个地区的颜色
+# Define colors for each region
 region_colors = {
-    'CENTRAL REGION': '#FF6B6B',      # 红色
-    'EAST REGION': '#4ECDC4',         # 青色
-    'NORTH REGION': '#45B7D1',        # 蓝色
-    'NORTH-EAST REGION': '#96CEB4',   # 绿色
-    'WEST REGION': '#FFEAA7'          # 黄色
+    'CENTRAL REGION': '#e74c3c',      # Red
+    'EAST REGION': '#3498db',         # Blue
+    'NORTH REGION': '#2ecc71',        # Green
+    'NORTH-EAST REGION': '#f39c12',   # Orange
+    'WEST REGION': '#9b59b6'          # Purple
 }
 
-# 为每个子区域分配颜色
-gdf['color'] = gdf['REGION_N'].map(region_colors)
-
-# 计算地图中心点
+# Create a base map centered on Singapore
+# Calculate the center of all geometries
 bounds = gdf.total_bounds
 center_lat = (bounds[1] + bounds[3]) / 2
 center_lon = (bounds[0] + bounds[2]) / 2
 
-# 创建folium地图
+# Create the map
 m = folium.Map(
     location=[center_lat, center_lon],
     zoom_start=11,
     tiles='OpenStreetMap'
 )
 
-# 添加每个子区域到地图
+# Add each subzone to the map
 for idx, row in gdf.iterrows():
-    # 创建弹出窗口内容
-    popup_content = f"""
-    <div style="font-family: Arial, sans-serif; width: 200px;">
-        <h4 style="margin-bottom: 10px; color: #333;">子区域信息</h4>
-        <p><strong>子区域名称:</strong><br>{row['SUBZONE_N']}</p>
-        <p><strong>规划区名称:</strong><br>{row['PLN_AREA_N']}</p>
-        <p><strong>所属地区:</strong><br>{row['REGION_N']}</p>
-    </div>
+    # Get the color for this region
+    color = region_colors.get(row['REGION_N'], '#gray')
+    
+    # Create popup content with subzone and planning area names
+    popup_text = f"""
+    <b>Subzone:</b> {row['SUBZONE_N']}<br>
+    <b>Planning Area:</b> {row['PLN_AREA_N']}<br>
+    <b>Region:</b> {row['REGION_N']}
     """
     
-    # 添加多边形到地图
+    # Add the polygon to the map
     folium.GeoJson(
-        row.geometry,
-        style_function=lambda x, color=row['color']: {
+        row['geometry'],
+        style_function=lambda feature, color=color: {
             'fillColor': color,
-            'color': '#000000',
+            'color': 'black',
             'weight': 0.5,
             'fillOpacity': 0.7,
             'opacity': 0.8
         },
-        popup=folium.Popup(popup_content, max_width=300),
-        tooltip=f"{row['SUBZONE_N']} ({row['REGION_N']})"
+        popup=folium.Popup(popup_text, max_width=300),
+        tooltip=f"Subzone: {row['SUBZONE_N']}"
     ).add_to(m)
 
-# 创建图例HTML
+# Create a custom legend
 legend_html = '''
 <div style="position: fixed; 
-            bottom: 50px; left: 50px; width: 200px; height: 160px; 
-            background-color: white; border:2px solid grey; z-index:9999; 
-            font-size:14px; padding: 10px; box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
-            ">
-<h4 style="margin-top:0; margin-bottom:10px; text-align:center;">地区图例</h4>
+     bottom: 50px; left: 50px; width: 200px; height: 160px; 
+     background-color: white; border:2px solid grey; z-index:9999; 
+     font-size:14px; padding: 10px">
+<h4 style="margin-top:0; margin-bottom:10px;">Regions</h4>
 '''
 
-# 为每个地区添加图例项
 for region, color in region_colors.items():
-    region_display = region.replace(' REGION', '')  # 简化显示名称
     legend_html += f'''
-    <div style="margin-bottom: 5px;">
-        <i style="background:{color}; width: 18px; height: 18px; 
-           float: left; margin-right: 8px; border: 1px solid #000;
-           display: inline-block;"></i>
-        <span style="font-size: 12px;">{region_display}</span>
-    </div>
+    <p style="margin:5px 0;">
+        <i style="background:{color}; width:18px; height:18px; float:left; margin-right:8px; margin-top:2px;"></i>
+        {region}
+    </p>
     '''
 
 legend_html += '</div>'
 
-# 添加图例到地图
+# Add the legend to the map
 m.get_root().html.add_child(folium.Element(legend_html))
 
-# 添加标题
+# Add title
 title_html = '''
-<h3 align="center" style="font-size:20px; font-family: Arial, sans-serif; 
-    margin-top:0; color: #333; background-color: rgba(255,255,255,0.8); 
-    padding: 10px; border-radius: 5px; box-shadow: 2px 2px 5px rgba(0,0,0,0.2);">
-    新加坡子区域按地区分布
-</h3>
+<h2 style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); 
+           z-index: 9999; background-color: rgba(255,255,255,0.8); 
+           padding: 10px; border-radius: 5px; margin: 0;
+           font-family: Arial, sans-serif; text-align: center;">
+Singapore Subzones by Region Distribution
+</h2>
 '''
 m.get_root().html.add_child(folium.Element(title_html))
 
-# 保存地图
-output_path = os.path.join(output_dir, 'map.html')
+# Save the map
+output_path = 'outputs/map.html'
 m.save(output_path)
 
-print(f"地图已成功保存到: {output_path}")
-print(f"共处理了 {len(gdf)} 个子区域")
-print("地区分布统计:")
-for region in gdf['REGION_N'].value_counts().items():
-    print(f"  {region[0]}: {region[1]} 个子区域")
+print(f"Map saved successfully to {output_path}")
+
+# Print summary statistics
+print(f"\nMap Summary:")
+print(f"Total subzones: {len(gdf)}")
+for region in sorted(gdf['REGION_N'].unique()):
+    count = len(gdf[gdf['REGION_N'] == region])
+    print(f"{region}: {count} subzones")

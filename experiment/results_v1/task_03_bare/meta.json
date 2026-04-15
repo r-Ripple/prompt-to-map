@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "latency_sec": 7.906,
+  "error": "",
+  "token_usage": {
+    "model": "claude-sonnet-4-20250514",
+    "input_tokens": 220,
+    "output_tokens": 1980
+  },
+  "output_maps": [
+    "D:\\NUS\\prompt_to_map\\experiment\\results\\task_03_bare\\map.html"
+  ]
+}

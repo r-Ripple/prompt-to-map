@@ -1,13 +1,11 @@
 {
-  "success": true,
-  "latency_sec": 9.89,
-  "error": "",
+  "success": false,
+  "latency_sec": 30.14,
+  "error": "执行超时（>30s）",
   "token_usage": {
     "model": "claude-sonnet-4-20250514",
-    "input_tokens": 2016,
-    "output_tokens": 987
+    "input_tokens": 2078,
+    "output_tokens": 785
   },
-  "output_maps": [
-    "D:\\NUS\\prompt_to_map\\experiment\\results\\task_03_structured\\map.html"
-  ]
+  "output_maps": []
 }

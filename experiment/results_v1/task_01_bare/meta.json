@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "latency_sec": 2.594,
+  "error": "",
+  "token_usage": {
+    "model": "claude-sonnet-4-20250514",
+    "input_tokens": 235,
+    "output_tokens": 2278
+  },
+  "output_maps": []
+}

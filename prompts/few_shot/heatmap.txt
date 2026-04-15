@@ -1,15 +1,15 @@
-## 示例：热力图（Heatmap）
+## Example: Heatmap
 
-### 用户描述
-数据集包含交通事故记录，每行是一条事故，含经纬度字段（longitude、latitude）。
-请制作一张交互式热力图，展示事故密度分布，颜色越红代表密度越高，并显示标题。
+### User Description
+The dataset contains traffic accident records; each row is one accident with longitude and latitude fields.
+Create an interactive heatmap showing accident density — darker red indicates higher density. Add a title.
 
-### 数据 Schema（注入）
-- 文件：accidents.geojson
-- 几何类型：Point
-- 字段：accident_id（categorical）、latitude（numeric）、longitude（numeric）、severity（categorical）
+### Data Schema (injected)
+- File: accidents.geojson
+- Geometry type: Point
+- Fields: accident_id (categorical), latitude (numeric), longitude (numeric), severity (categorical)
 
-### 期望输出代码
+### Expected Output Code
 ```python
 from pathlib import Path
 import geopandas as gpd
@@ -28,7 +28,11 @@ m = folium.Map(location=center, zoom_start=12)
 heat_data = [[row.geometry.y, row.geometry.x] for _, row in gdf.iterrows()]
 HeatMap(heat_data, radius=12, blur=15, min_opacity=0.4).add_to(m)
 
-title_html = '<h3 style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:white;padding:6px 12px;border-radius:4px;">交通事故密度热力图</h3>'
+title_html = (
+    '<h3 style="position:fixed;top:10px;left:50%;transform:translateX(-50%);'
+    'z-index:1000;background:white;padding:6px 12px;border-radius:4px;">'
+    'Traffic Accident Density Heatmap</h3>'
+)
 m.get_root().html.add_child(folium.Element(title_html))
 
 m.save("outputs/map.html")

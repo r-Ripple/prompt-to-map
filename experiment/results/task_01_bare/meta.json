@@ -1,11 +1,13 @@
 {
   "success": true,
-  "latency_sec": 2.594,
+  "latency_sec": 13.906,
   "error": "",
   "token_usage": {
     "model": "claude-sonnet-4-20250514",
-    "input_tokens": 235,
-    "output_tokens": 2278
+    "input_tokens": 246,
+    "output_tokens": 1371
   },
-  "output_maps": []
+  "output_maps": [
+    "D:\\prompt_to_map\\experiment\\results\\task_01_bare\\map.html"
+  ]
 }

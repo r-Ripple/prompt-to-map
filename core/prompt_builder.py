@@ -44,26 +44,26 @@ def _format_schema(data_info: dict) -> str:
         适合注入 prompt 的纯文本描述。
     """
     lines = [
-        "## 数据集信息",
-        f"- 文件路径（读取数据时必须使用此完整路径）：{data_info['file_path']}",
-        f"- 类型：{data_info['file_type']}",
-        f"- 几何类型：{data_info['geometry_type'] or '无'}",
-        f"- 坐标系：{data_info['crs'] or '无'}",
-        f"- 行数：{data_info['row_count']}",
+        "## Dataset Information",
+        f"- File path (use this exact path when reading data): {data_info['file_path']}",
+        f"- File type: {data_info['file_type']}",
+        f"- Geometry type: {data_info['geometry_type'] or 'None'}",
+        f"- CRS: {data_info['crs'] or 'None'}",
+        f"- Row count: {data_info['row_count']}",
     ]
     if data_info.get("bbox"):
         bbox = data_info["bbox"]
-        lines.append(f"- 范围（minx,miny,maxx,maxy）：{[round(v, 4) for v in bbox]}")
+        lines.append(f"- Bounding box (minx,miny,maxx,maxy): {[round(v, 4) for v in bbox]}")
     if data_info.get("semantic_summary"):
-        lines.append(f"- 数据描述：{data_info['semantic_summary']}")
+        lines.append(f"- Data description: {data_info['semantic_summary']}")
 
-    lines.append("- 字段列表：")
+    lines.append("- Column list:")
     for col in data_info.get("columns", []):
-        col_desc = f"  - {col['name']}（{col['dtype']}）"
+        col_desc = f"  - {col['name']} ({col['dtype']})"
         if col.get("sample_values"):
-            col_desc += f"，样本值：{col['sample_values']}"
+            col_desc += f", sample values: {col['sample_values']}"
         if col["dtype"] == "numeric" and col.get("min") is not None:
-            col_desc += f"，范围：{col['min']} ~ {col['max']}"
+            col_desc += f", range: {col['min']} ~ {col['max']}"
         lines.append(col_desc)
 
     return "\n".join(lines)
@@ -117,8 +117,9 @@ def build_prompt(
     """
     if mode == "bare":
         bare_content = (
-            f"数据文件路径：{data_info['file_path']}\n"
-            f"输出要求：将地图保存为 outputs/map.html，并确保 outputs/ 目录存在。\n\n"
+            f"Data file path: {data_info['file_path']}\n"
+            f"Output requirement: save the map as outputs/map.html and ensure the outputs/ directory exists.\n"
+            f"IMPORTANT: All text visible on the map (title, legend labels, tooltips, popups) MUST be in English.\n\n"
             f"{user_description}"
         )
         return [{"role": "user", "content": bare_content}]
@@ -131,7 +132,7 @@ def build_prompt(
         user_parts = [schema_text]
         if few_shot_text:
             user_parts.append(few_shot_text)
-        user_parts.append(f"## 制图需求\n{user_description}")
+        user_parts.append(f"## Mapping Requirements\n{user_description}")
 
         return [
             {"role": "user", "content": system_text + "\n\n" + "\n\n".join(user_parts)},
